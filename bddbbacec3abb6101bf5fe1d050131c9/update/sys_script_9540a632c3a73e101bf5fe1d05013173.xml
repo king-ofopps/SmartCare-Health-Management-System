@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1954503_smartc_0_patient</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>SmartCare Bed Assignment</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+
+if (current.getValue('state') != 'admitted')
+    return;
+
+
+// Prevent assigning multiple beds
+var existingBed = new GlideRecord('x_1954503_smartc_0_hospital_bed');
+existingBed.addQuery('assigned_patient', current.getUniqueValue());
+existingBed.query();
+
+if (existingBed.next()) {
+    gs.addInfoMessage("Patient already has a bed assigned.");
+    return;
+}
+
+
+// Determine severity and department
+var severity = current.getValue('severity');
+var department = current.getValue('medical_department');
+
+
+// Build ward priority list
+var wardsToTry = [];
+
+
+if (severity == 'critical') {
+
+    wardsToTry.push('ICU');
+    wardsToTry.push('Emergency');
+    wardsToTry.push(department);
+
+}
+else if (severity == 'high') {
+
+    wardsToTry.push('Emergency');
+    wardsToTry.push(department);
+
+}
+else {
+
+    wardsToTry.push(department);
+
+}
+
+
+// Search beds in priority order
+var bedFound = false;
+
+for (var i = 0; i < wardsToTry.length; i++) {
+
+    var bed = new GlideRecord('x_1954503_smartc_0_hospital_bed');
+    bed.addQuery('status', 'Available');
+    bed.addQuery('ward', wardsToTry[i]);
+    bed.query();
+
+    if (bed.next()) {
+
+        bed.setValue('status', 'Occupied');
+        bed.setValue('assigned_patient', current.getUniqueValue());
+        bed.update();
+
+        gs.addInfoMessage("Bed " + bed.getValue('bed_id') + " assigned in " + wardsToTry[i] + " ward.");
+
+        bedFound = true;
+        break;
+
+    }
+
+}
+
+
+// FINAL FALLBACK — ANY BED
+if (!bedFound) {
+
+    var anyBed = new GlideRecord('x_1954503_smartc_0_hospital_bed');
+    anyBed.addQuery('status', 'Available');
+    anyBed.query();
+
+    if (anyBed.next()) {
+
+        anyBed.setValue('status', 'Occupied');
+        anyBed.setValue('assigned_patient', current.getUniqueValue());
+        anyBed.update();
+
+        gs.addInfoMessage("No ward bed available. Patient assigned to general available bed.");
+
+    }
+    else {
+
+        gs.addErrorMessage("Hospital is fully occupied. No beds available.");
+
+    }
+
+}
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-14 17:30:01</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>9540a632c3a73e101bf5fe1d05013173</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_name>SmartCare Bed Assignment</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name>sys_script_9540a632c3a73e101bf5fe1d05013173</sys_update_name>
+        <sys_updated_by>yeabsira</sys_updated_by>
+        <sys_updated_on>2026-03-24 08:05:55</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=9540a632c3a73e101bf5fe1d05013173"/>
+</record_update>

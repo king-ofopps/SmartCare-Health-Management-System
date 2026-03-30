@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function(spUtil) {
+  var c = this;
+
+  // Bulletproof Dictionary: Maps both values and labels to the clean UI string
+  var stateMap = {
+    'register': 'Registered', 
+    'registered': 'Registered', // Catches the display label
+    'triage': 'Triage',
+    'waiting': 'Waiting',
+    'consultation': 'Consultation',
+    'testing': 'Testing',
+    'admitted': 'Admitted',
+    'treatment': 'Treatment',
+    'discharge_requested': 'Discharge Requested',
+    'billing_pending': 'Billing Pending',
+    'billing_issue': 'Billing Issue',
+    'discharged': 'Discharged'
+  };
+
+  c.getStateLabel = function(stateValue) {
+    if (!stateValue) return 'Unknown';
+    var key = stateValue.toString().toLowerCase().trim();
+    return stateMap[key] || stateValue;
+  };
+
+  c.showEditView = false;
+  c.selectedPatient = {};
+
+  c.searchText = '';
+  c.filterState = '';
+  c.currentPage = 1;
+  c.pageSize = 6; 
+  c.filteredPatients = [];
+  c.totalPages = 1;
+
+  c.getMin = function(a, b) { return Math.min(a, b); };
+
+  c.updateFilters = function() {
+    c.filteredPatients = c.data.myPatients.filter(function(p) {
+      
+      var matchText = true;
+      if (c.searchText) {
+        var term = c.searchText.toLowerCase();
+        var nameMatch = p.full_name && p.full_name.toLowerCase().indexOf(term) !== -1;
+        var numMatch = p.number && p.number.toLowerCase().indexOf(term) !== -1;
+        matchText = nameMatch || numMatch;
+      }
+
+      var matchState = true;
+      if (c.filterState) {
+        // Normalize the backend data to ensure it matches the dropdown value perfectly
+        var normalizedState = p.state ? p.state.toString().toLowerCase().trim() : '';
+        if (normalizedState === 'registered') normalizedState = 'register';
+        
+        matchState = (normalizedState === c.filterState);
+      }
+
+      return matchText && matchState;
+    });
+
+    c.totalPages = Math.ceil(c.filteredPatients.length / c.pageSize) || 1;
+    
+    if (c.currentPage > c.totalPages) {
+      c.currentPage = c.totalPages > 0 ? c.totalPages : 1;
+    }
+  };
+
+  c.getPageArray = function() {
+    var pages = [];
+    for (var i = 1; i <= c.totalPages; i++) {
+      pages.push(i);
+    }
+    return pages;
+  };
+
+  c.goToPage = function(pageNum) { c.currentPage = pageNum; };
+  c.prevPage = function() { if (c.currentPage > 1) { c.currentPage--; } };
+  c.nextPage = function() { if (c.currentPage < c.totalPages) { c.currentPage++; } };
+
+  c.clearFilters = function() {
+    c.searchText = '';
+    c.filterState = '';
+    c.updateFilters();
+  };
+
+  c.updateFilters();
+
+  c.selectPatient = function(patient) {
+    c.selectedPatient = patient; 
+    c.showEditView = true; 
+
+    spUtil.get('widget-form', {
+      table: 'x_1954503_smartc_0_patient',
+      sys_id: patient.sys_id,
+      view: 'docview', 
+      hideRelatedLists: true 
+    }).then(function(response) {
+      c.embeddedForm = response; 
+    });
+  };
+
+  c.backToList = function() {
+    c.selectedPatient = {};
+    c.embeddedForm = null; 
+    c.showEditView = false; 
+    
+    c.server.update().then(function() {
+        c.updateFilters(); 
+    });
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* --- Global Wrapper --- */&#13;
+.sc-doc-wrapper {&#13;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;&#13;
+  color: #1e293b;&#13;
+  padding: 20px;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  min-height: calc(100vh - 40px);&#13;
+}&#13;
+&#13;
+.sc-doc-panel {&#13;
+  background: #ffffff;&#13;
+  border-radius: 16px;&#13;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);&#13;
+  margin-bottom: 24px;&#13;
+  border: 1px solid #e2e8f0;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  flex-grow: 1; &#13;
+}&#13;
+&#13;
+/* Header Layouts */&#13;
+.sc-doc-panel-header {&#13;
+  padding: 20px 24px;&#13;
+  border-bottom: 1px solid #f1f5f9;&#13;
+  background-color: #ffffff;&#13;
+}&#13;
+&#13;
+.sc-doc-header-left { display: flex; align-items: center; gap: 16px; }&#13;
+.sc-doc-panel-title { margin: 0; font-size: 18px; font-weight: 700; color: #1e293b;}&#13;
+.text-primary { color: #1961ED; }&#13;
+&#13;
+.sc-doc-header-divider { width: 1px; height: 24px; background-color: #e2e8f0; }&#13;
+&#13;
+/* Breadcrumb Back Button */&#13;
+.sc-doc-btn-back {&#13;
+  background: transparent; border: none; color: #64748b; font-size: 14px;&#13;
+  font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer;&#13;
+  padding: 0; transition: color 0.2s;&#13;
+}&#13;
+.sc-doc-btn-back:hover { color: #1961ED; }&#13;
+&#13;
+/* --- Filters &amp; Search Header --- */&#13;
+.sc-doc-controls-header {&#13;
+  padding: 20px 24px; background-color: #fbfcfe; border-bottom: 1px solid #f1f5f9;&#13;
+}&#13;
+&#13;
+.sc-doc-search-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }&#13;
+.sc-doc-search-bar { flex: 1; min-width: 250px; position: relative; display: flex; align-items: center; }&#13;
+.sc-doc-search-icon { position: absolute; left: 16px; color: #94a3b8; }&#13;
+&#13;
+.sc-doc-input {&#13;
+  width: 100%; height: 44px; padding: 0 16px 0 44px; border: 1px solid #cbd5e1; border-radius: 10px;&#13;
+  font-size: 14px; color: #1e293b; transition: all 0.2s; font-family: inherit; box-sizing: border-box;&#13;
+}&#13;
+&#13;
+.sc-doc-select {&#13;
+  height: 44px; padding: 0 36px 0 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 500;&#13;
+  color: #1e293b; background-color: #ffffff; transition: all 0.2s; font-family: inherit; cursor: pointer;&#13;
+  appearance: none; -webkit-appearance: none;&#13;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");&#13;
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; min-width: 160px;&#13;
+}&#13;
+&#13;
+.sc-doc-select:hover { border-color: #94a3b8; }&#13;
+.sc-doc-input:focus, .sc-doc-select:focus { border-color: #1961ED; outline: none; box-shadow: 0 0 0 3px rgba(25, 97, 237, 0.1); }&#13;
+&#13;
+.sc-doc-btn-clear {&#13;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #475569; padding: 0 20px; height: 44px; font-weight: 600; cursor: pointer; border-radius: 10px; font-size: 13px; transition: 0.2s; white-space: nowrap;&#13;
+}&#13;
+.sc-doc-btn-clear:hover { background: #f8fafc; border-color: #94a3b8; color: #1e293b; }&#13;
+&#13;
+.sc-doc-btn-link {&#13;
+  background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 12px; cursor: pointer; transition: 0.2s;&#13;
+}&#13;
+.sc-doc-btn-link:hover { background: #1961ED; color: #ffffff; border-color: #1961ED; }&#13;
+&#13;
+/* --- Table Beautification --- */&#13;
+.sc-doc-table-wrapper { width: 100%; overflow-x: auto; }&#13;
+.sc-doc-table { width: 100%; border-collapse: collapse; text-align: left; }&#13;
+&#13;
+.sc-doc-table th { &#13;
+  background-color: #f8fafc; color: #64748b; font-size: 12px; font-weight: 700; &#13;
+  text-transform: uppercase; padding: 16px 24px; border-bottom: 1px solid #e2e8f0; letter-spacing: 0.5px;&#13;
+}&#13;
+&#13;
+.sc-doc-table td { padding: 16px 24px; border-bottom: 1px solid #f1f5f9; font-size: 14px; vertical-align: middle;}&#13;
+.sc-doc-table tbody tr { transition: background-color 0.2s; }&#13;
+.sc-doc-table tbody tr:hover { background-color: #f8fafc; }&#13;
+&#13;
+.sc-doc-fw-bold { font-weight: 600; }&#13;
+.sc-doc-text-muted { color: #64748b; font-size: 13px; }&#13;
+.sc-doc-text-capitalize { text-transform: capitalize; }&#13;
+&#13;
+/* Badges inside Table */&#13;
+.sc-doc-severity-badge, .sc-doc-state-badge {&#13;
+  padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; white-space: nowrap;&#13;
+}&#13;
+&#13;
+.severity-critical { background: #fee2e2; color: #b91c1c; }&#13;
+.severity-high { background: #ffedd5; color: #c2410c; }&#13;
+.severity-moderate { background: #eff6ff; color: #1d4ed8; }&#13;
+.severity-low { background: #f1f5f9; color: #475569; }&#13;
+&#13;
+/* Bulletproof Mapped State Colors */&#13;
+.state-register, .state-registered { background: #f1f5f9; color: #475569; } &#13;
+.state-triage { background: #f3e8ff; color: #6d28d9; } &#13;
+.state-waiting { background: #fef3c7; color: #b45309; }&#13;
+.state-consultation { background: #e0f2fe; color: #0369a1; } &#13;
+.state-testing { background: #e0e7ff; color: #4338ca; }&#13;
+.state-admitted { background: #dbeafe; color: #1d4ed8; } &#13;
+.state-treatment { background: #fae8ff; color: #a21caf; } &#13;
+.state-discharge_requested { background: #ffedd5; color: #c2410c; } &#13;
+.state-billing_pending { background: #fce7f3; color: #be185d; } &#13;
+.state-billing_issue { background: #fee2e2; color: #b91c1c; } &#13;
+.state-discharged { background: #dcfce7; color: #15803d; } &#13;
+&#13;
+/* --- Pagination (Fixed to Bottom) --- */&#13;
+.sc-doc-pagination-wrapper { &#13;
+  display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-top: 1px solid #e2e8f0; background: #fff;&#13;
+  margin-top: auto; &#13;
+}&#13;
+.sc-doc-pagination-info { font-size: 13px; color: #64748b; font-weight: 500; }&#13;
+.sc-doc-pagination-controls { display: flex; align-items: center; gap: 4px;}&#13;
+.sc-doc-page-numbers { display: flex; gap: 4px; margin: 0 4px; }&#13;
+&#13;
+.sc-doc-btn-page, .sc-doc-btn-page-num {&#13;
+  background: #ffffff; border: 1px solid #e2e8f0; color: #475569; padding: 6px; border-radius: 8px; font-size: 13px; font-weight: 600;&#13;
+  cursor: pointer; transition: all 0.2s; font-family: inherit; display: flex; align-items: center; justify-content: center; min-width: 32px; height: 32px;&#13;
+}&#13;
+.sc-doc-btn-page:hover:not([disabled]), .sc-doc-btn-page-num:hover { background: #f1f5f9; color: #1e293b; }&#13;
+.sc-doc-btn-page[disabled] { opacity: 0.3; cursor: not-allowed; }&#13;
+.sc-doc-btn-page-num.active { background: #1961ED; color: #ffffff; border-color: #1961ED;}&#13;
+&#13;
+.sc-doc-empty-status { padding: 40px 20px; text-align: center; color: #64748b; font-weight: 500; margin-bottom: auto;} &#13;
+&#13;
+/* --- DETAIL VIEW (Beautified Profile Card) --- */&#13;
+.sc-doc-panel-body { padding: 24px; flex-grow: 1; }&#13;
+&#13;
+.sc-doc-profile-card {&#13;
+  background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #1961ED; border-radius: 12px; padding: 24px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02); margin-bottom: 30px;&#13;
+}&#13;
+&#13;
+.sc-doc-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 20px; }&#13;
+.sc-doc-info-block { display: flex; flex-direction: column; gap: 6px; }&#13;
+&#13;
+.sc-doc-info-block label { &#13;
+  font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin: 0; display: flex; align-items: center; gap: 6px;&#13;
+}&#13;
+.sc-doc-info-block label i { font-size: 13px; opacity: 0.8; }&#13;
+.sc-doc-info-block p { margin: 0; font-size: 15px; font-weight: 600; color: #1e293b; }&#13;
+&#13;
+&#13;
+/* =========================================================&#13;
+   EMBEDDED NATIVE FORM PROTECTION &amp; ENHANCEMENT &#13;
+   ========================================================= */&#13;
+&#13;
+.sc-doc-embedded-form { &#13;
+  background: #ffffff; &#13;
+  border-radius: 12px; &#13;
+  padding: 10px; &#13;
+}&#13;
+&#13;
+/* 1. Labels */&#13;
+.sc-doc-embedded-form label,&#13;
+.sc-doc-embedded-form .control-label,&#13;
+.sc-doc-embedded-form .form-group &gt; label {&#13;
+  font-size: 13px !important;&#13;
+  font-weight: 600 !important;&#13;
+  color: #1e293b !important;&#13;
+  margin-bottom: 8px !important;&#13;
+  text-transform: none !important;&#13;
+  letter-spacing: normal !important;&#13;
+}&#13;
+&#13;
+/* 2. Base Inputs (Standard fields) */&#13;
+.sc-doc-embedded-form .form-control,&#13;
+.sc-doc-embedded-form input[type="text"],&#13;
+.sc-doc-embedded-form input[type="number"],&#13;
+.sc-doc-embedded-form select,&#13;
+.sc-doc-embedded-form textarea {&#13;
+  border: 1px solid #94a3b8 !important;&#13;
+  border-radius: 6px !important;&#13;
+  padding: 8px 12px !important;&#13;
+  font-size: 14px !important;&#13;
+  color: #1e293b !important;&#13;
+  background-color: #f8fafc !important;&#13;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02) !important;&#13;
+  width: 100% !important;&#13;
+  box-sizing: border-box !important;&#13;
+}&#13;
+&#13;
+/* Base Input Heights */&#13;
+.sc-doc-embedded-form .form-control:not(textarea),&#13;
+.sc-doc-embedded-form input:not(textarea),&#13;
+.sc-doc-embedded-form select {&#13;
+  height: 40px !important;&#13;
+}&#13;
+&#13;
+.sc-doc-embedded-form textarea {&#13;
+  height: auto !important;&#13;
+  min-height: 80px !important;&#13;
+}&#13;
+&#13;
+/* --- THE FIX: INPUT GROUPS (Date Pickers &amp; References) --- */&#13;
+.sc-doc-embedded-form .input-group {&#13;
+  display: flex !important;&#13;
+  width: 100% !important;&#13;
+  border: 1px solid #94a3b8 !important; /* Move border to wrapper */&#13;
+  border-radius: 6px !important;&#13;
+  overflow: hidden !important; /* Hide button spillage */&#13;
+  background: #f8fafc !important;&#13;
+}&#13;
+&#13;
+/* Strip borders from the input INSIDE the group */&#13;
+.sc-doc-embedded-form .input-group input.form-control,&#13;
+.sc-doc-embedded-form .input-group .form-control {&#13;
+  border: none !important;&#13;
+  border-radius: 0 !important;&#13;
+  margin: 0 !important;&#13;
+  flex: 1 1 auto !important;&#13;
+  height: 38px !important;&#13;
+  background: transparent !important;&#13;
+  box-shadow: none !important;&#13;
+  min-width: 0 !important;&#13;
+}&#13;
+&#13;
+/* Force the calendar/magnifying glass button to keep its shape */&#13;
+.sc-doc-embedded-form .input-group-btn {&#13;
+  display: flex !important;&#13;
+  flex: 0 0 44px !important; /* Strict fixed width, NEVER shrink */&#13;
+  background-color: #f1f5f9 !important;&#13;
+  border: none !important;&#13;
+  border-left: 1px solid #cbd5e1 !important; /* Left divider */&#13;
+  padding: 0 !important;&#13;
+  margin: 0 !important;&#13;
+}&#13;
+&#13;
+/* Style the actual button/icon */&#13;
+.sc-doc-embedded-form .input-group-btn .btn,&#13;
+.sc-doc-embedded-form .input-group-btn button,&#13;
+.sc-doc-embedded-form .input-group-btn a {&#13;
+  display: flex !important;&#13;
+  align-items: center !important;&#13;
+  justify-content: center !important;&#13;
+  border: none !important;&#13;
+  background: transparent !important;&#13;
+  width: 100% !important;&#13;
+  height: 100% !important;&#13;
+  padding: 0 !important;&#13;
+  margin: 0 !important;&#13;
+  color: #475569 !important;&#13;
+  box-shadow: none !important;&#13;
+  border-radius: 0 !important;&#13;
+}&#13;
+&#13;
+/* Focus &amp; Hover States */&#13;
+.sc-doc-embedded-form .form-control:hover,&#13;
+.sc-doc-embedded-form .input-group:hover {&#13;
+  border-color: #64748b !important;&#13;
+}&#13;
+&#13;
+.sc-doc-embedded-form .form-control:focus,&#13;
+.sc-doc-embedded-form .input-group:focus-within {&#13;
+  border-color: #1961ED !important;&#13;
+  background-color: #ffffff !important;&#13;
+  box-shadow: 0 0 0 3px rgba(25, 97, 237, 0.15) !important;&#13;
+  outline: none !important;&#13;
+}&#13;
+&#13;
+/* Primary/Save Buttons inside the form */&#13;
+.sc-doc-wrapper .btn-primary { &#13;
+  background: #1961ED !important; border: none !important; color: #fff !important; &#13;
+  padding: 8px 16px !important; border-radius: 6px !important; font-weight: 600 !important; cursor: pointer; &#13;
+}&#13;
+&#13;
+.sc-doc-wrapper .btn-default:not(.sc-doc-btn-default) { &#13;
+  background: #ffffff !important; border: 1px solid #94a3b8 !important; color: #1e293b !important; &#13;
+  padding: 8px 16px !important; border-radius: 6px !important; font-weight: 600; cursor: pointer; &#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>smartcare_my_patient</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>SmartCare My Patient</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var userId = gs.getUserID();
+    
+    var isDoctor = gs.hasRole('x_1954503_smartc_0.doctor');
+    var isNurse = gs.hasRole('x_1954503_smartc_0.nurse');
+
+    data.myPatients = [];
+    var pGR = new GlideRecord('x_1954503_smartc_0_patient');
+
+    if (isDoctor) {
+        pGR.addQuery('assigned_doctor', userId);
+    } else if (isNurse) {
+        pGR.addQuery('u_assigned_nurse', userId); 
+    } else {
+        if (!gs.hasRole('admin')) {
+            return; 
+        }
+    }
+
+    pGR.orderByDesc('sys_created_on');
+    pGR.query();
+
+    while (pGR.next()) {
+        data.myPatients.push({
+            sys_id: pGR.getUniqueValue(),
+            number: pGR.getValue('number') || 'N/A', 
+            full_name: pGR.getValue('full_name') || 'Unknown',
+            age: pGR.getValue('age') || '--',
+            gender: pGR.getValue('gender') || '--', // Added Gender
+            email: pGR.getValue('email') || '--',   // Added Email
+            department: pGR.getDisplayValue('medical_department') || 'Unassigned',
+            state: pGR.getValue('state') || 'waiting',
+            severity: pGR.getValue('severity') || 'low',
+            symptoms: pGR.getValue('symptoms') || '',
+          
+            assigned_doctor: pGR.getDisplayValue('assigned_doctor') || 'Pending',
+            assigned_nurse: pGR.getDisplayValue('u_assigned_nurse') || 'Pending'
+        });
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>yeabsira</sys_created_by>
+        <sys_created_on>2026-03-18 07:35:33</sys_created_on>
+        <sys_id>91afbc80c3bb76501bf5fe1d0501314f</sys_id>
+        <sys_mod_count>48</sys_mod_count>
+        <sys_name>SmartCare My Patient</sys_name>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name>sp_widget_91afbc80c3bb76501bf5fe1d0501314f</sys_update_name>
+        <sys_updated_by>yeabsira</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:22:29</sys_updated_on>
+        <template><![CDATA[<div class="sc-doc-wrapper">
+  
+  <div class="sc-doc-panel" ng-if="!c.showEditView">
+    <div class="sc-doc-panel-header">
+      <h3 class="sc-doc-panel-title">My Assigned Patients</h3>
+    </div>
+
+    <div class="sc-doc-controls-header" ng-if="data.myPatients.length > 0">
+      <div class="sc-doc-search-row">
+        
+        <div class="sc-doc-search-bar">
+          <i class="fa fa-search sc-doc-search-icon"></i>
+          <input type="text" ng-model="c.searchText" ng-change="c.updateFilters()" placeholder="Search Name or Number..." class="sc-doc-input">
+        </div>
+        
+        <select ng-model="c.filterState" ng-change="c.updateFilters()" class="sc-doc-select">
+          <option value="">All States</option>
+          <option value="register">Registered</option>
+          <option value="triage">Triage</option>
+          <option value="waiting">Waiting</option>
+          <option value="consultation">Consultation</option>
+          <option value="testing">Testing</option>
+          <option value="admitted">Admitted</option>
+          <option value="treatment">Treatment</option>
+          <option value="discharge_requested">Discharge Requested</option>
+          <option value="billing_pending">Billing Pending</option>
+          <option value="billing_issue">Billing Issue</option>
+          <option value="discharged">Discharged</option>
+        </select>
+
+        <button class="sc-doc-btn-clear" ng-click="c.clearFilters()">
+          <i class="fa fa-sliders"></i> Clear
+        </button>
+
+      </div>
+    </div>
+    
+    <div class="sc-doc-table-wrapper" ng-if="c.filteredPatients.length > 0">
+      <table class="sc-doc-table">
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Patient Name</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Severity</th>
+            <th>State</th> 
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="patient in c.filteredPatients | limitTo: c.pageSize : (c.currentPage - 1) * c.pageSize">
+            <td class="sc-doc-fw-bold sc-doc-text-muted">{{patient.number}}</td>
+            <td class="sc-doc-fw-bold">{{patient.full_name}}</td>
+            <td>{{patient.age}}</td>
+            <td>{{patient.department}}</td>
+            <td>
+              <span class="sc-doc-severity-badge severity-{{patient.severity | lowercase}}">
+                {{patient.severity}}
+              </span>
+            </td>
+            <td>
+              <span class="sc-doc-state-badge state-{{patient.state | lowercase}}">
+                {{c.getStateLabel(patient.state)}}
+              </span>
+            </td> 
+            <td>
+              <button class="sc-doc-btn-link" ng-click="c.selectPatient(patient)">View / Edit</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="sc-doc-empty-status" ng-if="c.filteredPatients.length == 0 && data.myPatients.length > 0">
+      <p>No patients match your search or filter criteria.</p>
+    </div>
+
+    <div class="sc-doc-empty-status" ng-if="data.myPatients.length == 0">
+      <p>You have no assigned patients at the moment.</p>
+    </div>
+
+    <div class="sc-doc-pagination-wrapper" ng-if="c.filteredPatients.length > 0">
+      <div class="sc-doc-pagination-info">Showing {{(c.currentPage - 1) * c.pageSize + 1}}-{{c.getMin(c.currentPage * c.pageSize, c.filteredPatients.length)}} of {{c.filteredPatients.length}} patients</div>
+      
+      <div class="sc-doc-pagination-controls">
+        <button class="sc-doc-btn-page" ng-disabled="c.currentPage == 1" ng-click="c.prevPage()"><i class="fa fa-chevron-left"></i></button>
+        
+        <div class="sc-doc-page-numbers">
+          <button class="sc-doc-btn-page-num" 
+                  ng-repeat="page in c.getPageArray() track by $index" 
+                  ng-class="{'active': page == c.currentPage}" 
+                  ng-click="c.goToPage(page)">
+            {{page}}
+          </button>
+        </div>
+
+        <button class="sc-doc-btn-page" ng-disabled="c.currentPage == c.totalPages" ng-click="c.nextPage()"><i class="fa fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-doc-panel" ng-if="c.showEditView">
+    
+    <div class="sc-doc-panel-header sc-doc-header-left">
+      <button class="sc-doc-btn-back" ng-click="c.backToList()">
+        <i class="fa fa-arrow-left"></i> Back to List
+      </button>
+      <div class="sc-doc-header-divider"></div>
+      <h3 class="sc-doc-panel-title">Patient Record: <span class="text-primary">{{c.selectedPatient.full_name}}</span></h3>
+    </div>
+    
+    <div class="sc-doc-panel-body">
+      
+      <div class="sc-doc-profile-card">
+        <div class="sc-doc-info-grid">
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-id-card-o"></i> ID Number</label>
+            <p>{{c.selectedPatient.number}}</p>
+          </div>
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-user-o"></i> Full Name</label>
+            <p>{{c.selectedPatient.full_name}}</p>
+          </div>
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-calendar-o"></i> Age</label>
+            <p>{{c.selectedPatient.age}}</p>
+          </div>
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-venus-mars"></i> Gender</label>
+            <p class="sc-doc-text-capitalize">{{c.selectedPatient.gender}}</p>
+          </div>
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-envelope-o"></i> Email</label>
+            <p>{{c.selectedPatient.email}}</p>
+          </div>
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-building-o"></i> Department</label>
+            <p>{{c.selectedPatient.department}}</p>
+          </div>
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-user-md"></i> Assigned Doctor</label>
+            <p>{{c.selectedPatient.assigned_doctor}}</p>
+          </div>
+          <div class="sc-doc-info-block">
+            <label><i class="fa fa-plus-square-o"></i> Assigned Nurse</label>
+            <p>{{c.selectedPatient.assigned_nurse}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-doc-embedded-form" ng-if="c.embeddedForm">
+        <sp-widget widget="c.embeddedForm"></sp-widget>
+      </div>
+      
+      <div ng-if="!c.embeddedForm" style="text-align: center; padding: 40px; color: #94a3b8;">
+        <i class="fa fa-spinner fa-spin fa-3x"></i>
+        <p style="margin-top: 15px; font-weight: 600;">Loading patient record...</p>
+      </div>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

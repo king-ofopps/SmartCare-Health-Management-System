@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="186d5e7ac3673e101bf5fe1d0501315b" label="Hospital Bed " max_length="40" name="x_1954503_smartc_0_hospital_bed" text_index="true" type="collection">
+        <element label="Bed ID" max_length="45" name="bed_id" type="string"/>
+        <element choice="1" label="Ward" max_length="40" name="ward" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Neurology" value="300"/>
+                <element inactive_on_update="false" label="Orthopedics" value="400"/>
+                <element inactive_on_update="false" label="General Medicine" value="500"/>
+                <element inactive_on_update="false" label="ICU" sequence="100" value="ICU"/>
+                <element inactive_on_update="false" label="Emergency" value="100"/>
+                <element inactive_on_update="false" label="Cardiology" value="200"/>
+                <element inactive_on_update="false" label="Maternity" value="600"/>
+            </choice>
+        </element>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Available" value="available"/>
+                <element inactive_on_update="false" label="Maintenace" value="maintenace"/>
+                <element inactive_on_update="false" label="Occupied" value="occupied"/>
+            </choice>
+        </element>
+        <element choice="1" label="Bed Type" max_length="40" name="bed_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Pediatrics" value="400"/>
+                <element inactive_on_update="false" label="General" value="100"/>
+                <element inactive_on_update="false" label="ICU" value="200"/>
+                <element inactive_on_update="false" label="Isolation" value="300"/>
+            </choice>
+        </element>
+        <element label="Assigned Patient" max_length="32" name="assigned_patient" reference="x_1954503_smartc_0_patient" type="reference"/>
+        <index name="index">
+            <element name="assigned_patient"/>
+        </index>
+    </element>
+</database>

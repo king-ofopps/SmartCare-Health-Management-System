@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_header_footer">
+    <sp_header_footer action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $window, $location) {
+  var c = this;
+  
+  c.pageId = $location.search().id || 'smartcare_hostpital_dashboard';
+  c.showUserMenu = false;
+  c.showNotifTray = false;
+
+  // --- NEW: SPA Instant Navigation ---
+  c.navigate = function(page, event) {
+    if (event) event.preventDefault(); // Stop the hard browser reload
+    c.pageId = page;                   // Instantly shift the active tab UI
+    $location.search('id', page);      // Soft-route the portal content
+  };
+
+  // Toggle Notifications
+  c.toggleNotifTray = function(e) {
+    e.stopPropagation();
+    c.showNotifTray = !c.showNotifTray;
+    c.showUserMenu = false;
+  };
+
+  // Toggle User Menu
+  c.toggleUserMenu = function(e) {
+    e.stopPropagation();
+    c.showUserMenu = !c.showUserMenu;
+    c.showNotifTray = false;
+  };
+
+  // Clear Logic
+  c.clearNotifications = function() {
+    c.server.get({
+      action: 'clear_notifications'
+    }).then(function(response) {
+      c.data.notifications = [];
+    });
+  };
+
+  // Logout Logic
+  c.logout = function() {
+    $window.location.href = '/logout.do';
+  };
+
+  // Close everything on outside click
+  $window.addEventListener('click', function() {
+    c.showUserMenu = false;
+    c.showNotifTray = false;
+    $scope.$apply();
+  });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ── sidebar shell ── */&#13;
+.ward-sidebar {&#13;
+  position: fixed;&#13;
+  top: 0; left: 0;&#13;
+  width: 280px; &#13;
+  height: 100vh;&#13;
+  background: #1961ED; &#13;
+  border-right: none;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;&#13;
+  z-index: 1000;&#13;
+  box-sizing: border-box;&#13;
+}&#13;
+&#13;
+/* ── branding logo ── */&#13;
+.sidebar-brand { &#13;
+  padding: 30px 24px 20px 24px; &#13;
+}&#13;
+&#13;
+.brand-logo { &#13;
+  display: flex; &#13;
+  align-items: center; &#13;
+  gap: 12px; &#13;
+}&#13;
+&#13;
+.brand-icon {&#13;
+  width: 42px;&#13;
+  height: 42px;&#13;
+  background: #ffffff; &#13;
+  border-radius: 12px;&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  overflow: hidden;&#13;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); &#13;
+  flex-shrink: 0;&#13;
+}&#13;
+&#13;
+.brand-icon img {&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  object-fit: contain; &#13;
+  padding: 6px;        &#13;
+}&#13;
+&#13;
+.brand-text {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: center;&#13;
+}&#13;
+&#13;
+.brand-name { font-weight: 700; font-size: 20px; color: #ffffff; line-height: 1.1; }&#13;
+.brand-tag { font-size: 10px; color: rgba(255, 255, 255, 0.7); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }&#13;
+&#13;
+/* ── navigation ── */&#13;
+.nav-section-label {&#13;
+  font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.5);&#13;
+  text-transform: uppercase; letter-spacing: 1.5px;&#13;
+  padding: 10px 24px;&#13;
+}&#13;
+&#13;
+.sidebar-nav { list-style: none; padding: 0 16px; margin: 0; flex: 1; }&#13;
+&#13;
+.sidebar-nav li { margin-bottom: 4px; }&#13;
+&#13;
+.sidebar-nav li a {&#13;
+  display: flex; align-items: center; gap: 14px;&#13;
+  padding: 14px 16px;&#13;
+  color: rgba(255, 255, 255, 0.7); &#13;
+  text-decoration: none;&#13;
+  font-size: 15px; font-weight: 500;&#13;
+  border-radius: 12px; &#13;
+  transition: all 0.2s ease;&#13;
+}&#13;
+&#13;
+.nav-icon {&#13;
+  width: 24px; height: 24px;&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+  font-size: 18px;&#13;
+  transition: 0.2s;&#13;
+}&#13;
+&#13;
+/* hover active issues */&#13;
+.sidebar-nav li a:hover { &#13;
+  background: rgba(255, 255, 255, 0.1); &#13;
+  color: #ffffff; &#13;
+}&#13;
+&#13;
+.sidebar-nav li.active a { &#13;
+  background: #ffffff; &#13;
+  color: #1961ED; &#13;
+  font-weight: 600;&#13;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);&#13;
+}&#13;
+&#13;
+.sidebar-nav li.active .nav-icon { color: #1961ED; }&#13;
+&#13;
+.nav-divider { height: 1px; background: rgba(255, 255, 255, 0.15); margin: 15px 10px; list-style: none; }&#13;
+&#13;
+&#13;
+/* ── sidebarfooter*/&#13;
+.sidebar-footer {&#13;
+  padding: 20px 16px;&#13;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);&#13;
+  margin-top: auto; &#13;
+  position: relative;&#13;
+  background: transparent;&#13;
+}&#13;
+&#13;
+.footer-grid {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 10px;&#13;
+}&#13;
+&#13;
+.btn-icon-round {&#13;
+  width: 44px; height: 44px;&#13;
+  border-radius: 12px;&#13;
+  background: rgba(255, 255, 255, 0.1); &#13;
+  border: 1px solid rgba(255, 255, 255, 0.1);&#13;
+  color: #ffffff;&#13;
+  cursor: pointer;&#13;
+  position: relative;&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+  transition: 0.2s;&#13;
+}&#13;
+&#13;
+.btn-icon-round:hover { background: rgba(255, 255, 255, 0.2); }&#13;
+&#13;
+.badge-dot {&#13;
+  position: absolute; top: 10px; right: 10px;&#13;
+  width: 8px; height: 8px;&#13;
+  background: #f43f5e;&#13;
+  border-radius: 50%;&#13;
+  border: 2px solid #1961ED;&#13;
+}&#13;
+&#13;
+.profile-trigger {&#13;
+  display: flex; align-items: center; gap: 10px;&#13;
+  padding: 6px; background: rgba(255, 255, 255, 0.1);&#13;
+  border-radius: 12px; cursor: pointer; flex: 1;&#13;
+  transition: 0.2s;&#13;
+  border: 1px solid rgba(255, 255, 255, 0.1);&#13;
+}&#13;
+&#13;
+.profile-trigger:hover { background: rgba(255, 255, 255, 0.2); }&#13;
+&#13;
+.user-avatar-circle {&#13;
+  width: 32px; height: 32px;&#13;
+  background: #ffffff; color: #1961ED;&#13;
+  border-radius: 8px; font-weight: 700; font-size: 13px;&#13;
+  display: flex; align-items: center; justify-content: center;&#13;
+}&#13;
+&#13;
+.user-full-name { font-size: 13px; font-weight: 600; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }&#13;
+.user-status-text { font-size: 10px; color: rgba(255, 255, 255, 0.7); text-transform: uppercase; }&#13;
+&#13;
+/* ── trays ── */&#13;
+.side-tray {&#13;
+  position: fixed;&#13;
+  left: 295px; &#13;
+  bottom: 20px;&#13;
+  width: 300px;&#13;
+  background: #ffffff;&#13;
+  border-radius: 16px;&#13;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);&#13;
+  border: 1px solid #f1f5f9;&#13;
+  z-index: 9999;&#13;
+  animation: traySlide 0.3s ease-out;&#13;
+  color: #1e293b;&#13;
+}&#13;
+&#13;
+@keyframes traySlide {&#13;
+  from { opacity: 0; transform: translateX(-15px); }&#13;
+  to { opacity: 1; transform: translateX(0); }&#13;
+}&#13;
+&#13;
+.tray-title {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  padding: 16px 20px;&#13;
+  background: #fbfcfe;&#13;
+  border-bottom: 1px solid #f1f5f9;&#13;
+  font-weight: 700; font-size: 14px; color: #1e293b;&#13;
+  border-radius: 16px 16px 0 0;&#13;
+}&#13;
+&#13;
+.clear-all-link {&#13;
+  background: none; border: none; color: #1961ED;&#13;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;&#13;
+  cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: 0.2s;&#13;
+}&#13;
+&#13;
+.clear-all-link:hover { background: #eef2ff; }&#13;
+&#13;
+.tray-inner { padding: 12px; max-height: 350px; overflow-y: auto; }&#13;
+&#13;
+.alert-card { padding: 12px; border-radius: 10px; margin-bottom: 4px; transition: 0.2s;}&#13;
+.alert-card:hover { background: #f8fafc; }&#13;
+.alert-card strong { font-size: 13px; display: block; color: #1e293b; }&#13;
+.alert-card p { font-size: 12px; color: #64748b; margin: 4px 0 0; line-height: 1.4; }&#13;
+.alert-card small { font-size: 10px; color: #cbd5e1; display: block; margin-top: 5px; }&#13;
+&#13;
+.empty-tray-msg { text-align: center; padding: 40px 20px; color: #cbd5e1; }&#13;
+.empty-tray-msg i { font-size: 32px; margin-bottom: 10px; color: #f1f5f9; }&#13;
+.empty-tray-msg p { font-size: 13px; margin: 0; }&#13;
+&#13;
+.tray-action {&#13;
+  width: 100%; padding: 12px; border: none; background: transparent;&#13;
+  text-align: left; font-size: 13px; font-weight: 600;&#13;
+  border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px;&#13;
+  color: #475569; transition: 0.2s;&#13;
+}&#13;
+.tray-action:hover { background: #f1f5f9; color: #1961ED; }&#13;
+.tray-action.logout-danger { color: #f43f5e; margin-top: 5px; }&#13;
+.tray-action.logout-danger:hover { background: #fff1f2; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>SmartCare Sidebar Wrapper</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var user = gs.getUser();
+    var userId = gs.getUserID();
+    
+    // 1. Define Roles securely on the server
+    var isSystemAdmin = gs.hasRole('admin');
+    var isSmartCareAdmin = gs.hasRole('x_1954503_smartc_0.admin');
+    var isDoctor = gs.hasRole('x_1954503_smartc_0.doctor');
+    var isNurse = gs.hasRole('x_1954503_smartc_0.nurse');
+
+    data.isAdmin = isSystemAdmin || isSmartCareAdmin;
+    data.isDoctor = isDoctor;
+    data.isNurse = isNurse;
+
+    // 2. Set Visibility Flags
+    // Admins see everything EXCEPT My Patients
+    data.showDashboard = data.isAdmin;
+    data.showRegister = data.isAdmin;
+    data.showViewPatients = data.isAdmin;
+	data.showAppointment = data.isAdmin;
+	data.showDocApproval = data.isDoctor
+    data.showReceptionApproval = data.isAdmin;
+    
+    // Doctors, Nurses, and Admins can all see Bed Management
+    data.showBedManagement = data.isAdmin || data.isDoctor || data.isNurse;
+    data.showDocDashboard = !isSystemAdmin && (data.isDoctor || data.isNurse );
+    // ONLY Doctors and Nurses can see My Patients
+    data.showMyPatients = data.isDoctor || data.isNurse;
+
+    // 3. User Profile Metadata
+    data.userName = user.getDisplayName();
+    
+    if (data.isAdmin) {
+        data.userRole = 'Administrator';
+    } else if (data.isDoctor) {
+        data.userRole = 'Doctor';
+    } else if (data.isNurse) {
+        data.userRole = 'Nurse';
+    } else {
+        data.userRole = 'Ward Staff';
+    }
+    
+    data.userId = userId;
+    
+    var first = user.getFirstName() ? user.getFirstName().charAt(0) : "S";
+    var last = user.getLastName() ? user.getLastName().charAt(0) : "C";
+    data.userInitials = (first + last).toUpperCase();
+
+    /* Logic to handle clearing/marking as read */
+    if (input && input.action == 'clear_notifications') {
+        var clearGr = new GlideRecord('x_1954503_smartc_0_smartcare_notification');
+        clearGr.addQuery('user', userId);
+        clearGr.addQuery('read', false);
+        clearGr.query();
+        while (clearGr.next()) {
+            clearGr.read = true; // Set read to true instead of deleting
+            clearGr.update();
+        }
+    }
+
+    /* Fetching from your custom SmartCare table */
+    data.notifications = [];
+    var gr = new GlideRecord('x_1954503_smartc_0_smartcare_notification'); 
+    
+    if (gr.isValid()) {
+        gr.addQuery('user', userId);
+        gr.addQuery('read', false); // Only fetch unread
+        gr.orderByDesc('sys_created_on');
+        gr.setLimit(5); // Keep the limit to prevent UI clutter
+        gr.query();
+        
+        while (gr.next()) {
+            data.notifications.push({
+                title: "SmartCare Alert",
+                message: gr.getValue('message'),
+                time: gr.getDisplayValue('sys_created_on'),
+                sys_id: gr.getUniqueValue()
+            });
+        }
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <static>false</static>
+        <sys_class_name>sp_header_footer</sys_class_name>
+        <sys_created_by>yeabsira</sys_created_by>
+        <sys_created_on>2026-03-16 09:47:15</sys_created_on>
+        <sys_id>6f2a4bd7c32f32501bf5fe1d050131b6</sys_id>
+        <sys_mod_count>54</sys_mod_count>
+        <sys_name>SmartCare Sidebar Wrapper</sys_name>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name>sp_header_footer_6f2a4bd7c32f32501bf5fe1d050131b6</sys_update_name>
+        <sys_updated_by>yeabsira</sys_updated_by>
+        <sys_updated_on>2026-03-25 16:34:19</sys_updated_on>
+        <template><![CDATA[<div class="ward-sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo">
+      <div class="brand-icon">
+        <img src="logo.png" alt="SmartCare">
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">SmartCare</span>
+        <span class="brand-tag">Hospital System</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Main Menu</div>
+
+  <ul class="sidebar-nav">
+    <li ng-if="data.showDashboard" ng-class="{ 'active': c.pageId == 'smartcare_hostpital_dashboard' }">
+      <a href="?id=smartcare_hostpital_dashboard" ng-click="c.navigate('smartcare_hostpital_dashboard', $event)">
+        <span class="nav-icon"><i class="fa fa-th-large"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+    </li>
+     <li ng-if="data.showDocDashboard" ng-class="{ 'active': c.pageId == 'doc_nurse_dashboard' }">
+      <a href="?id=doc_nurse_dashboard" ng-click="c.navigate('doc_nurse_dashboard', $event)">
+        <span class="nav-icon"><i class="fa fa-th-large"></i></span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+    </li>
+    <li ng-if="data.showRegister" ng-class="{ 'active': c.pageId == 'register_new_patient' }">
+      <a href="?id=register_new_patient" ng-click="c.navigate('register_new_patient', $event)">
+        <span class="nav-icon"><i class="fa fa-user-plus"></i></span>
+        <span class="nav-label">Register Patient</span>
+      </a>
+    </li>
+    <li ng-if="data.showViewPatients" ng-class="{ 'active': c.pageId == 'view_patient_page' }">
+      <a href="?id=view_patient_page" ng-click="c.navigate('view_patient_page', $event)">
+        <span class="nav-icon"><i class="fa fa-users"></i></span>
+        <span class="nav-label">View Patients</span>
+      </a>
+    </li>
+    
+    <div class="nav-divider" ng-if="data.isAdmin"></div>
+    
+    <li ng-if="data.showBedManagement" ng-class="{ 'active': c.pageId == 'ward_bed_board' }">
+      <a href="?id=ward_bed_board" ng-click="c.navigate('ward_bed_board', $event)">
+        <span class="nav-icon"><i class="fa fa-bed"></i></span>
+        <span class="nav-label">Bed Management</span>
+      </a>
+    </li>
+    
+    <li ng-if="data.showMyPatients" ng-class="{ 'active': c.pageId == 'smartcare_my_patients_page' }">
+      <a href="?id=smartcare_my_patients_page" ng-click="c.navigate('smartcare_my_patients_page', $event)">
+        <span class="nav-icon"><i class="fa fa-stethoscope"></i></span>
+        <span class="nav-label">My Patients</span>
+      </a>
+    </li>
+    
+    <li ng-if="data.showAppointment" ng-class="{ 'active': c.pageId == 'appointment_page' }">
+      <a href="?id=appointment_page" ng-click="c.navigate('appointment_page', $event)">
+        <span class="nav-icon"><i class="fa fa-stethoscope"></i></span>
+        <span class="nav-label">Appointments</span>
+      </a>
+    </li>
+
+    <li ng-if="data.showReceptionApproval" ng-class="{ 'active': c.pageId == 'reception_approval_page' }">
+      <a href="?id=reception_approval_page" ng-click="c.navigate('reception_approval_page', $event)">
+        <span class="nav-icon"><i class="fa fa-check-square-o"></i></span>
+        <span class="nav-label">Reception Approval</span>
+      </a>
+    </li>
+    
+    <li ng-if="data.showDocApproval" ng-class="{ 'active': c.pageId == 'reception_approval_page' }">
+      <a href="?id=reception_approval_page" ng-click="c.navigate('reception_approval_page', $event)">
+        <span class="nav-icon"><i class="fa fa-check-square-o"></i></span>
+        <span class="nav-label">Discharge Approval</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <div class="footer-grid">
+      
+      <button class="btn-icon-round" ng-click="c.toggleNotifTray($event)">
+        <i class="fa fa-bell"></i>
+        <span class="badge-dot" ng-if="data.notifications.length > 0"></span>
+      </button>
+
+      <div class="profile-trigger" ng-click="c.toggleUserMenu($event)">
+        <div class="user-avatar-circle">{{data.userInitials || 'U'}}</div>
+        <div class="user-meta">
+          <div class="user-full-name">{{data.userName || 'User Name'}}</div>
+          <div class="user-status-text">{{data.userRole || 'Role'}}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-tray" ng-if="c.showNotifTray">
+      <div class="tray-title">
+        <span>Notifications</span>
+        <button class="clear-all-link" ng-if="data.notifications.length > 0" ng-click="c.clearNotifications()">Clear All</button>
+      </div>
+      <div class="tray-inner">
+        <div class="alert-card" ng-repeat="n in data.notifications">
+          <strong>{{n.title}}</strong>
+          <p>{{n.message}}</p>
+          <small>{{n.time}}</small>
+        </div>
+        <div class="empty-tray-msg" ng-if="data.notifications.length == 0">
+          <i class="fa fa-check-circle"></i>
+          <p>All caught up!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-tray user-tray" ng-if="c.showUserMenu">
+      <div class="tray-title">Account Settings</div>
+      <div class="tray-inner">
+        <button class="tray-action"><i class="fa fa-user-circle"></i> View Profile</button>
+        <button class="tray-action logout-danger" ng-click="c.logout()">
+          <i class="fa fa-sign-out"></i> Sign Out
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>]]></template>
+    </sp_header_footer>
+</record_update>

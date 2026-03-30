@@ -1,0 +1,1249 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=176436000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>patient_discharge_approval_flow</internal_name>
+        <label_cache>[{"name":"Updated_1.current.email","label":"Trigger - Record Updated➛Patient Record➛Email","reference":"","reference_display":"Email","type":"string","base_type":"string","parent_table_name":"x_1954503_smartc_0_patient","column_name":"email","usedInstances":{}},{"name":"Updated_1.changed_fields","label":"Trigger - Record Updated➛Changed Fields","type":"array.object","base_type":"array.object","usedInstances":{},"attributes":{"uiTypeLabel":"Array.Object","co_type_name":"FDCollection","child_label":"FDChangeDetails","child_type_label":"Object","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiType":"array.object","child_type":"object","child_name":"FDChangeDetails"}},{"name":"522a1196-cd67-48e4-9bb9-61183d1cf450.approval_state","label":"1 - Ask For Approval➛Approval State","reference_display":"Approval State","type":"choice","base_type":"choice","choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{"705193ea-0ce6-4dac-bdfb-296d159ad603":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"{{static.35bc0648c337b6501bf5fe1d050131e1}}","label":"Receptionist Group","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","usedInstances":{"af3e825a-f7dc-489c-8776-b4b6ec5646a3":["approval_conditions"]}},{"name":"Updated_1.current","label":"Trigger - Record Updated➛Patient Record","reference":"x_1954503_smartc_0_patient","reference_display":"Patient","type":"reference","base_type":"reference","usedInstances":{"522a1196-cd67-48e4-9bb9-61183d1cf450":["record"],"024f2c2a-b1e9-45cc-9037-e07b88292d54":["record"],"af3e825a-f7dc-489c-8776-b4b6ec5646a3":["record"],"f377bebc-5a0e-4828-b0d5-18f5661a2427":["record"],"48971e3d-84d4-40dc-9576-e120b6972d10":["record"],"e111245f-cac3-4c9a-a0be-ebe4601025c8":["record","notification"]},"attributes":{}},{"name":"Updated_1.current.assigned_doctor","label":"Trigger - Record Updated➛Patient Record➛Assigned Doctor","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_1954503_smartc_0_patient","column_name":"assigned_doctor","usedInstances":{"522a1196-cd67-48e4-9bb9-61183d1cf450":["approval_conditions"],"e111245f-cac3-4c9a-a0be-ebe4601025c8":["notification"],"7f8e9ec9-2b3f-4753-aa2d-2758ef14eaa6":["ah_to"]}},{"name":"Updated_1.current.u_assigned_nurse","label":"Trigger - Record Updated➛Patient Record➛Assigned Nurse ","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_1954503_smartc_0_patient","column_name":"u_assigned_nurse","usedInstances":{"e111245f-cac3-4c9a-a0be-ebe4601025c8":["notification"],"7f8e9ec9-2b3f-4753-aa2d-2758ef14eaa6":["ah_to"]}},{"name":"Updated_1.current.assigned_doctor.email","label":"Trigger - Record Updated➛Patient Record➛Assigned Doctor➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{}},{"name":"Updated_1.current.u_assigned_nurse.email","label":"Trigger - Record Updated➛Patient Record➛Assigned Nurse ➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{}}]</label_cache>
+        <master_snapshot>cd9f02ccc337b6501bf5fe1d05013187</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Patient Discharge Approval flow</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>5a88e43cc33bfa501bf5fe1d050131ee</remote_trigger_id>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:30</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>66770a8cc3f3b6501bf5fe1d050131f7</sys_id>
+        <sys_mod_count>57</sys_mod_count>
+        <sys_name>Patient Discharge Approval flow</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name>sys_hub_flow_66770a8cc3f3b6501bf5fe1d050131f7</sys_update_name>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:09</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>7a88283cc33bfa501bf5fe1d05013164</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_variable_value action="delete_multiple" query="document_key=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_1954503_smartc_0_patient">stateCHANGESTOdischarge_requested<item display_value="Discharge Requested" endquery="false" field="state" goto="false" newquery="false" operator="CHANGESTO" or="false" value="discharge_requested"/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>false</on_insert>
+        <on_update>true</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-20 13:49:08</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>5a88e43cc33bfa501bf5fe1d050131ee</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <table>x_1954503_smartc_0_patient</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>66770a8cc3f3b6501bf5fe1d050131f7</identifier>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-20 13:49:08</sys_created_on>
+        <sys_id>5688e43cc33bfa501bf5fe1d050131ef</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <trigger display_value="">5a88e43cc33bfa501bf5fe1d050131ee</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=66770a8cc3f3b6501bf5fe1d050131f7^sys_idNOT IN5688e43cc33bfa501bf5fe1d050131ef"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=66770a8cc3f3b6501bf5fe1d050131f7^sys_idNOT IN2a770a8cc3f3b6501bf5fe1d050131fb"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>66770a8cc3f3b6501bf5fe1d050131f7</id>
+        <name>Patient Discharge Approval flow</name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:30</sys_created_on>
+        <sys_id>2a770a8cc3f3b6501bf5fe1d050131fb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 12:48:30</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=2a770a8cc3f3b6501bf5fe1d050131fb"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=66770a8cc3f3b6501bf5fe1d050131f7^sys_idNOT IN2a870e8cc3f3b6501bf5fe1d05013145,6a870e8cc3f3b6501bf5fe1d05013121,e287ca8cc3f3b6501bf5fe1d050131e0"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</model>
+        <model_id>66770a8cc3f3b6501bf5fe1d050131f7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_66770a8cc3f3b6501bf5fe1d050131f7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:47</sys_created_on>
+        <sys_id>2a870e8cc3f3b6501bf5fe1d05013145</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 12:48:47</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=2a870e8cc3f3b6501bf5fe1d05013145"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</model>
+        <model_id>66770a8cc3f3b6501bf5fe1d050131f7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_66770a8cc3f3b6501bf5fe1d050131f7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:47</sys_created_on>
+        <sys_id>6a870e8cc3f3b6501bf5fe1d05013121</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 13:23:53</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=6a870e8cc3f3b6501bf5fe1d05013121"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</model>
+        <model_id>66770a8cc3f3b6501bf5fe1d050131f7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_66770a8cc3f3b6501bf5fe1d050131f7</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:46</sys_created_on>
+        <sys_id>e287ca8cc3f3b6501bf5fe1d050131e0</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 13:23:53</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=e287ca8cc3f3b6501bf5fe1d050131e0"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=66770a8cc3f3b6501bf5fe1d050131f7^sys_idNOT IN5a878a8cc3f3b6501bf5fe1d05013122"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:45</sys_created_on>
+        <sys_id>5a878a8cc3f3b6501bf5fe1d05013122</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 13:57:34</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=66770a8cc3f3b6501bf5fe1d050131f7^sys_idNOT IN0b3bc284c337b6501bf5fe1d05013155,1b79c680c337b6501bf5fe1d0501318b,3a7e4e0cc337b6501bf5fe1d05013100,64ee8a4cc337b6501bf5fe1d0501311f,c89b8e84c337b6501bf5fe1d0501313b"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:04:55</sys_created_on>
+        <sys_id>0b3bc284c337b6501bf5fe1d05013155</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>Elizabeth Carpenter</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:58</sys_updated_on>
+        <ui_id>024f2c2a-b1e9-45cc-9037-e07b88292d54</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TXW/aMBT9K5WfUZQQQIW3qQhpUtdObcdLV1mOfQOWnI/ZDoUh/vuuEydQ2iEq9WGVxgvy/bDPOTnncUukIBMyABFG42jE4yiO+2HYvxxEyShOor6IGUBEeiRnGeCkBl5ogecVU5UrbLc/SsEsCBoFvNIacrvbYV9IUyq2mfsxrPClVAL7ZPL41CMl03ijBU0m26PWuZAUS0Dh6F2L6Rij3ZTuLApeZYiLyrZ47TenvnPxdYodXHJworBHYG0hF4BAUqYM9EjGcmRZ6A2ZWF1hQQMTt7nadBNLmduGaMbWRv7Glwehm0sBmXEvQnekXqCmnE6ZZfd4M7eV7vQqJAfTaCIgZZWyV4e1ZuC2tLLImxXLEtVuF6rK8ptGEdJdcPA9KoMgoHQ8HfKGVnq/LJ7vWpAzmdeSeIqq4Ex1J2atlkllHZwtAQW1xhkrS5kvaKmLlayXEUoWLBQeglQVz/imkYs8YNzhDlBVFsywPq3Lc6alI/ENr8HlXY+YjblSzJg9FdSQ/qockoaYp0BrFWoJaO0Et8y1LO0XfGoFHviu500f9k86DPaGqr1uDkxvLDr+ZxWGsUikUjVfBIH/r51/cvZ9mTgDcZuJmQQlzBsUfCYsZAjSAm0ovYzFg29ezH2zS8aHRSMahfXvf0D+3YAkw1N24+O9uw7u3IdkTaPxcDAMY2oypi2nIS2ZlU7LVyH53jXel4gzILaJeKg//duQ21Ac164Pdy9umoYPw/DDsnD5mVLgaXz6GPzN/E9/ABlRA4cUCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0b3bc284c337b6501bf5fe1d05013155"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f8f2e9920b10030085c083eb37673abd</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:57:17</sys_created_on>
+        <sys_id>1b79c680c337b6501bf5fe1d0501318b</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>Elizabeth Carpenter</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:58</sys_updated_on>
+        <ui_id>522a1196-cd67-48e4-9bb9-61183d1cf450</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YXW/aPBT+K5WvKa9DSBp6Vw1V2rR3m/qxm1JFxj5pPZkki5OtDPHfdxw7JIOO0ZVK7dQbhI+/nvP4eTg2VwsiBTkmMAz9AD+OEp96A49GEEYRH1HGozAMhj7pkZTNAEeyPC+yb0zFBTCdpdiBjcr04Fchda7Y/HMb4bdSiQJScnx13SM5K3CVEgpyvFjr2hWGYlNQOPTE4Tg4a3D8FmA5z02HLguZ3rj2e7fMeRPMCmFgDXoE7kpIBSCehCkNPTJjqWBlVsxXEVxafExVG7iVaWkTnrE7LX/gfl5IzcAEMEXu2Fg1Y8eUDSdjVjJEUvGyKlbEZZKDtuQISFilyjfdmB3wMS8lJllPKdlUNbMzVc3SD5YRslqgczCVRhCQm0wNdJdHcn6bfT9rUJ7KtCbFdaqMM7VqsRKpm1alwbMglbxYY9lGNngGBTPcMZ7hOWEkNocl610Q9Kx/o7DRT1T2HdFpeZP2GTcZ9vEEWP8U4+M6/JkV0qT7Py6Dk812l6n8WsFbo6NwMA1HNBKHIqHTw2HkB4eMAz2E0AsgECEPPJ8se0TP9RvFtG6JwhOKv1YmTUubIyi2HJspvJB5eYKgvoHjYtlzLqJeMoDRaECnHqU+pVHAaeTD1D8Kj3wmontEmkhQYr8m2gHFholOHYzfwXMWqptxPehXG9XzDz7Yjr1bKaL0JXkJN3+MlZ7GIQ9Xu6XgD5LnW8UGncLxJauK9GkUvwOIRvHvLIp1wa+D+xu9+696//f1fhRtkxqnraQK4CiMjtAXi8scMYOIvT6vCqSpXC73oP4dIDXqP2swrWN0ehcZr+qzkGJN8GPXc/B23Cqeble81cUugvcHr3J/lnLnwTZtJaNWSqJCklDdXcFPiMU+IccTkmYpTEhvQsyo2GirDuMIRLjqqGOLxXJpI1XB3AJep9nOFmyu65Ga34KolI3+Eolr8bv4Pvy2AyeN38YVHIwtKZs0Nc+SBqflRW7UmnM3oF7pvwvZrTnB3mrO8CVVnMe+Vp7uERI3V2fjMPyheIJXxnCr/qAjttU1nmepkCYD3bGnvfyDPoMvwEt9otTl1T01qo/IMVcMYXVAWS2X15smetRaD7PfDumvyh26Rv+JDmfD9m8DN6lrwfbPBtfp7DfcVwF8YTe+5+m//VttyrderXirLctma6672BsFw4D6sZ6xouQxjXOsXYa9DfN8WnU8zAk7oGuccOHgraF12q+b9z1z6mlrzxzvgSXHmuBezb8q/tko/vonUvcSKgoWAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1b79c680c337b6501bf5fe1d0501318b"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>705193ea-0ce6-4dac-bdfb-296d159ad603</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:19:06</sys_created_on>
+        <sys_id>3a7e4e0cc337b6501bf5fe1d05013100</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>Elizabeth Carpenter</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:58</sys_updated_on>
+        <ui_id>f377bebc-5a0e-4828-b0d5-18f5661a2427</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXW/aMBT9K5WfEUoIoMLbVIQ0qWunduOlq6Ib+wYsOR+zHQpD/PfdJE6IoO2o1Bc03nw/nHNOziFPOyYFm7IhCs+f+GMe+EEw8LzB9dCPxkHkD0QAiD7rsRQSpEmNPNOCzmtQRVnY7X7mAiyK0O/zQmtM7X5PfSFNrmC7cGNU4SupBPXZ9Om5x3LQdKNFzaa7o9a5kBREqGj0ocF0jNFu8/IsMl4khCuUTfHWbc5c5+rrjDq0VMLxvR7DjcVUIAGJQRnssQRSYpnpLZtaXVBBI4j7VG3biZVMbU00gY2Rf+jJQ6+ci5GYcSdCewydQHU5noGFR7qZ20K3emWSo6k1ERhDoexNt1YP3OdWZmm9YiFSzXamiiS9qxVh7QWd91EYAoF5ybNEXtOKH1fZy0MDci7TShJHUWUcVHsCa7WMClvC2TFUWGmcQJ7LdBnmOlvLapmgJP2lokM/VtkLPdPIZdoHXuLuk6rQn1N9VpUXoGVJ4htdQ8v7HjNbc6PAmAMV0jD8XZRIamKOQlipUEkQVk4ol7mWuf1Cj1qjA77vOdNHo/ccxicHQ3XuPBh/E/qT0XDkBaFJQFseemEOVpZanrj/e9v4WAjOgNiE4Ef16l+H7HJwUrvt7l7d1Q2XgtGnpeD6klLgaFx8DP5lfm/w7t9rx0mV303H+MbS3/2vwvMCQW+Pr0AvUZx6/q2xjyXgDJxNAuYSlTCvAG/sjwnhsxjWRI4i4JpXC9dsPwaflgN/7FW/C0rDf/NNeP4Lu8LfAQoJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=3a7e4e0cc337b6501bf5fe1d05013100"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>77b9cdc8-baaf-479d-9aa7-8bd2564baeeb</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:20:51</sys_created_on>
+        <sys_id>64ee8a4cc337b6501bf5fe1d0501311f</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>Elizabeth Carpenter</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:58</sys_updated_on>
+        <ui_id>48971e3d-84d4-40dc-9576-e120b6972d10</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXW/aMBT9K5WfoyghgApvUxHSpK6d2o2Xrooc+wYsOR+zHQpD/PddJ06IoGJU6gta3u6Xfc7JPcnLjghOpmQIPAgn4ZhFYRQNgmBwOwyTcZSEAx5RgJB4JKcZYKcCViiO8ZrKyiZ2u58lpwZ4HPqsUgpys99jnQtdSrpduDbMsJWQHOtk+vLqkZIqPNGAItPdUelSSJImILH1qcV0jNFsSxvzglUZ4opFm7x3kzNXufk6wwoOWThh4BHYGMg5IJCUSg0eyWiOLAu1JVOjKkwooPwxl9uuYyVy0xDN6EaLP3jzMLB9KSAz5kTowtgJ1KTTGTX0GU9mplKdXoVgoBtNOKS0kuaun2saHksjirwZMTSR7XQhqyx/aBQh3QG991FpBAGl5WmRN7TS51Xx9tSCnIu8lsRRlAWjsouoMUoklbFwdgQk1BpntCxFvoxLVaxFPYxQMn8pMfBTWbzhnVosc58yi9tHVak/x/ysTi+oEpbENzwGh/ce0Vt9J6nWByqoYfy7skgaYo5CXKtQSxDXm2CHmRKl+YJXrcEB33tu6ZPRuQ1jk8NC9c48LP4mDiej4SiIYp1RZVgcxCU1wmp5sv3fu8LHTHABxNYEP+pX/z5k54OT3H1/9uahKTgXjD7NBbfX5AJH4+pt8K/lDwZnP6+9Tar3XfcWXxv83P+qgiDiiZDSshRaV3C69mc6P+aDC9C2PpgLkFy/A781AWQI0UDc0DkygiveLFyx+yV8mhvCcVA/V+SJ/+bP8PoXCbMtNRAJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=64ee8a4cc337b6501bf5fe1d0501311f"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f8f2e9920b10030085c083eb37673abd</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:06:21</sys_created_on>
+        <sys_id>c89b8e84c337b6501bf5fe1d0501313b</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>Elizabeth Carpenter</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:58</sys_updated_on>
+        <ui_id>af3e825a-f7dc-489c-8776-b4b6ec5646a3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Y227bOBD9lYDPjpeyLFnOW1AjRYtuWyRpX+JAoMhRwkKWVFFq4xr+9x2K1KV26jpbB0iKvBjmDC9nDs8xSV+tiBTkhMDYdz38mMQudUYODcAPAj6ljAe+741dMiApWwD2ZHleZN9YEhbAVJZiAhuVzuBXIVWesOXnLsJvZSIKSMnJ1fWA5KzAWUooyMlqI7UvjIRFkGDXU4vj6LzB8UuA5TLXCVUWMr2x7Xd2mosmmBVCwxoNCNyVkApAPDFLFAzIgqWClVmxbCM4tfiQJl3gVqalKXjB7pT8ges5PtUdY8ASuWWjbYaWKROOZ6xkiKTiZVW0xGWSgzLkCIhZlZSv+jHT4UNeSiyyHlKyKGlGZ0m1SN8bRkg7QW9jKoUgINeVaui2jvjiNvt+3qA8k2lNik0mGWdJ22IlUhdVpcazIpW83GDZRLZ4hgQWuGK4wH3CSKg3S9arIOjF8CbBxjBOsu+ITsmbdMi4rnCIO8CGZxif1eHPrJC63H9xGhysl/uUyq8VvNE68keRP6WBOBYxjY7HgesdMw70GHzHA0/43HNcsh4QtVSvEqZURxTuUPi10mUa2ixBoeFYD+GFzMtTBPUNLBfrgXURdeIRTKcjGjmUupQGHqeBC5E78ScuE8E9Io0lJOKwJtoDxZaJziyMX8GzFqqbYd3pZxvV44/em8TBrRRQ+py8hIv/iZUexyEPV7uh4DeS5zvFBr2D40tWFenjKH4PEI3i3xoUm4LfBPd/9O6+6P3v1/sk2CU1TjtJFcBRGD2hr1afcsQMInSGvCqQpnK9PoD694DUqP+8wbSJ0epdZLyq90KKDcHPbObozaxTPN2teKOLfQTvjl7k/iTlzr1d2oqnnZREhSShuvuCnxODfU5O5iTNUpiTwZzoXqHWVh3GHoiwTdSx1Wq9NpGqYHYCp9fsRgu2VHVPxW9BVImJ/hQJa/Hb+CH8tgcnjd9mFRzNDCnbNDXPkgan4UVunTUXtkM90z+Xsn/meAc7c8bP6cT509fK4z1CwubqrB2GPxSP8MoY79Qf9MTWXuN5lgqpK1A9e5rLP6hz+AK8VKfp8vXVaqVKtBgful7EqT8OuOtOIt+jThR7MTiC4lfXAWe9vt620gFmfJgV96CiPfrQQep31FhLdn8h2EF9O3Z/PNikteL4UIfhM7v9PU0vHt52Ed95zeKdtgybndHuQmfqjT3qhmrBipKHNMzREpq9LQt9bBMPc8Ie6BonXFp4G2it9uvmfU+eetjGk8d54PFjTHCv5l8U/2QUf/0fg+entxYWAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=c89b8e84c337b6501bf5fe1d0501313b"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=66770a8cc3f3b6501bf5fe1d050131f7^sys_idNOT IN7f0e8ec8c337b6501bf5fe1d05013171,bbce064cc337b6501bf5fe1d05013180"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">f09f02ccc337b6501bf5fe1d05013145</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:17:16</sys_created_on>
+        <sys_id>7f0e8ec8c337b6501bf5fe1d05013171</sys_id>
+        <sys_mod_count>23</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:06</sys_updated_on>
+        <ui_id>705193ea-0ce6-4dac-bdfb-296d159ad603</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXW/TMBT9KyjPaWQnTVj7NoEmIQGT2LQXmKIb22ktHDvYTrtS9b9znY+2Yp1AaI+8xce5955zcm72kel823l3b66dkysdLb8+xpHUAcPnfaShEdEyYkZz6aXRZQ/E0QZUFy7wkUvXKtg9nBC2lopbMXZrwWKNFzZa7n+78rtWlAoqobDwzlupV1guOZ5qAjVdMMqytMhSQtKrOa2KrKIpz0BAhu9Nhe8mcm8+9kj8IuswD3E3TTKWB1qUxJF48kJzgaNrUE7EUQOagzd2d0SsAH6r1QlYS+0HxQ08OfkTe6d5Hl6sBWpkox3HYzlaNblkJBO3bSA4IB4qNVloVNfoz4OOYLKooVP+zOTOYT/RBtKBxUipvlub7Zdp4I3UvcDxUhkG6ngCjzZUnRcufBihRIONygbaFs0pW2s2si9GLk2yUnhIamW2ODQkJQEWiCfoESQ3iL/v4QewMqj4hG2weKBZgZOs7FOF7bxFCYfelvJHFwgNAkcp5eAGvuCYla2/xjkbMbI+xM8jeZbG/T5PU6B0UcwYL97O5ldiPltU1WJWUHqVccrqeU4S5IbqQJXOgxeHw7eOkIwPKCbgWaRfq+1r7MUC8jqnJL+8F/Pi0l5c2IiXlyH9wzKEz/eXu0AI+b8M58sgXTmEetTWD//nXXgMwR8muCE3XDDpkMh9wD5Mf/FwscMASHYObY39HiScsMMvfGENrg8GAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">fc9f02ccc337b6501bf5fe1d05013148</block>
+        <comment/>
+        <connected_to>705193ea-0ce6-4dac-bdfb-296d159ad603</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:20:32</sys_created_on>
+        <sys_id>bbce064cc337b6501bf5fe1d05013180</sys_id>
+        <sys_mod_count>22</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:06</sys_updated_on>
+        <ui_id>77b9cdc8-baaf-479d-9aa7-8bd2564baeeb</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_66770a8cc3f3b6501bf5fe1d050131f7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:47</sys_created_on>
+        <sys_id>22870e8cc3f3b6501bf5fe1d0501314d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 12:48:47</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_66770a8cc3f3b6501bf5fe1d050131f7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:47</sys_created_on>
+        <sys_id>26870e8cc3f3b6501bf5fe1d05013141</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 12:48:47</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_66770a8cc3f3b6501bf5fe1d050131f7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 12:48:47</sys_created_on>
+        <sys_id>e2870e8cc3f3b6501bf5fe1d0501311d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 12:48:47</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_66770a8cc3f3b6501bf5fe1d050131f7"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>patient_discharge_approval_flow</internal_name>
+        <label_cache>[{"name":"Updated_1.current.email","label":"Trigger - Record Updated➛Patient Record➛Email","reference":"","reference_display":"Email","type":"string","base_type":"string","parent_table_name":"x_1954503_smartc_0_patient","column_name":"email","usedInstances":{}},{"name":"Updated_1.changed_fields","label":"Trigger - Record Updated➛Changed Fields","type":"array.object","base_type":"array.object","usedInstances":{},"attributes":{"uiTypeLabel":"Array.Object","co_type_name":"FDCollection","child_label":"FDChangeDetails","child_type_label":"Object","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","pwd2droppable":"true","uiType":"array.object","child_type":"object","child_name":"FDChangeDetails"}},{"name":"522a1196-cd67-48e4-9bb9-61183d1cf450.approval_state","label":"1 - Ask For Approval➛Approval State","reference_display":"Approval State","type":"choice","base_type":"choice","choices":[{"label":"-- None --","value":"","order":0.0},{"label":"Not Yet Requested","value":"not requested","order":1.0},{"label":"Requested","value":"requested","order":2.0},{"label":"Approved","value":"approved","order":3.0},{"label":"Rejected","value":"rejected","order":4.0},{"label":"Cancelled","value":"cancelled","order":5.0},{"label":"No Longer Required","value":"not_required","order":6.0},{"label":"Skipped","value":"skipped","order":7.0}],"usedInstances":{"705193ea-0ce6-4dac-bdfb-296d159ad603":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"{{static.35bc0648c337b6501bf5fe1d050131e1}}","label":"Receptionist Group","reference":"sys_user_group","reference_display":"Group","type":"reference","base_type":"reference","usedInstances":{"af3e825a-f7dc-489c-8776-b4b6ec5646a3":["approval_conditions"]}},{"name":"Updated_1.current","label":"Trigger - Record Updated➛Patient Record","reference":"x_1954503_smartc_0_patient","reference_display":"Patient","type":"reference","base_type":"reference","usedInstances":{"522a1196-cd67-48e4-9bb9-61183d1cf450":["record"],"024f2c2a-b1e9-45cc-9037-e07b88292d54":["record"],"af3e825a-f7dc-489c-8776-b4b6ec5646a3":["record"],"f377bebc-5a0e-4828-b0d5-18f5661a2427":["record"],"48971e3d-84d4-40dc-9576-e120b6972d10":["record"],"e111245f-cac3-4c9a-a0be-ebe4601025c8":["record","notification"]},"attributes":{}},{"name":"Updated_1.current.assigned_doctor","label":"Trigger - Record Updated➛Patient Record➛Assigned Doctor","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_1954503_smartc_0_patient","column_name":"assigned_doctor","usedInstances":{"522a1196-cd67-48e4-9bb9-61183d1cf450":["approval_conditions"],"e111245f-cac3-4c9a-a0be-ebe4601025c8":["notification"],"7f8e9ec9-2b3f-4753-aa2d-2758ef14eaa6":["ah_to"]}},{"name":"Updated_1.current.u_assigned_nurse","label":"Trigger - Record Updated➛Patient Record➛Assigned Nurse ","reference":"sys_user","reference_display":"User","type":"reference","base_type":"reference","parent_table_name":"x_1954503_smartc_0_patient","column_name":"u_assigned_nurse","usedInstances":{"e111245f-cac3-4c9a-a0be-ebe4601025c8":["notification"],"7f8e9ec9-2b3f-4753-aa2d-2758ef14eaa6":["ah_to"]}},{"name":"Updated_1.current.assigned_doctor.email","label":"Trigger - Record Updated➛Patient Record➛Assigned Doctor➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{}},{"name":"Updated_1.current.u_assigned_nurse.email","label":"Trigger - Record Updated➛Patient Record➛Assigned Nurse ➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{}}]</label_cache>
+        <master>true</master>
+        <name>Patient Discharge Approval flow</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Patient Discharge Approval flow">66770a8cc3f3b6501bf5fe1d050131f7</parent_flow>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>cd9f02ccc337b6501bf5fe1d05013187</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_variable_value action="delete_multiple" query="document_key=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=cd9f02ccc337b6501bf5fe1d05013187^sys_idNOT IN0d9f02ccc337b6501bf5fe1d05013189"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>cd9f02ccc337b6501bf5fe1d05013187</id>
+        <name>Patient Discharge Approval flow</name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>0d9f02ccc337b6501bf5fe1d05013189</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 13:23:54</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=0d9f02ccc337b6501bf5fe1d05013189"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=cd9f02ccc337b6501bf5fe1d05013187^sys_idNOT IN419f02ccc337b6501bf5fe1d0501319e,819f02ccc337b6501bf5fe1d050131a9,899f02ccc337b6501bf5fe1d0501318b"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</model>
+        <model_id>cd9f02ccc337b6501bf5fe1d05013187</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_cd9f02ccc337b6501bf5fe1d05013187</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>419f02ccc337b6501bf5fe1d0501319e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 14:03:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=419f02ccc337b6501bf5fe1d0501319e"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</model>
+        <model_id>cd9f02ccc337b6501bf5fe1d05013187</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_cd9f02ccc337b6501bf5fe1d05013187</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>819f02ccc337b6501bf5fe1d050131a9</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=819f02ccc337b6501bf5fe1d050131a9"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</model>
+        <model_id>cd9f02ccc337b6501bf5fe1d05013187</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_cd9f02ccc337b6501bf5fe1d05013187</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>899f02ccc337b6501bf5fe1d0501318b</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=899f02ccc337b6501bf5fe1d0501318b"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=cd9f02ccc337b6501bf5fe1d05013187^sys_idNOT INd99f02ccc337b6501bf5fe1d050131d3"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>d99f02ccc337b6501bf5fe1d050131d3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 14:03:08</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=cd9f02ccc337b6501bf5fe1d05013187^sys_idNOT IN1d9f02ccc337b6501bf5fe1d050131ce,5d9f02ccc337b6501bf5fe1d050131cf,9d9f02ccc337b6501bf5fe1d050131cb,9d9f02ccc337b6501bf5fe1d050131d0,d99f02ccc337b6501bf5fe1d050131cd"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent display_value="Ask For Approval">bae0a1120b10030085c083eb37673a92</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f8f2e9920b10030085c083eb37673abd</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>1d9f02ccc337b6501bf5fe1d050131ce</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <ui_id>af3e825a-f7dc-489c-8776-b4b6ec5646a3</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Y227bOBD9lYDPjpeyLFnOW1AjRYtuWyRpX+JAoMhRwkKWVFFq4xr+9x2K1KV26jpbB0iKvBjmDC9nDs8xSV+tiBTkhMDYdz38mMQudUYODcAPAj6ljAe+741dMiApWwD2ZHleZN9YEhbAVJZiAhuVzuBXIVWesOXnLsJvZSIKSMnJ1fWA5KzAWUooyMlqI7UvjIRFkGDXU4vj6LzB8UuA5TLXCVUWMr2x7Xd2mosmmBVCwxoNCNyVkApAPDFLFAzIgqWClVmxbCM4tfiQJl3gVqalKXjB7pT8ges5PtUdY8ASuWWjbYaWKROOZ6xkiKTiZVW0xGWSgzLkCIhZlZSv+jHT4UNeSiyyHlKyKGlGZ0m1SN8bRkg7QW9jKoUgINeVaui2jvjiNvt+3qA8k2lNik0mGWdJ22IlUhdVpcazIpW83GDZRLZ4hgQWuGK4wH3CSKg3S9arIOjF8CbBxjBOsu+ITsmbdMi4rnCIO8CGZxif1eHPrJC63H9xGhysl/uUyq8VvNE68keRP6WBOBYxjY7HgesdMw70GHzHA0/43HNcsh4QtVSvEqZURxTuUPi10mUa2ixBoeFYD+GFzMtTBPUNLBfrgXURdeIRTKcjGjmUupQGHqeBC5E78ScuE8E9Io0lJOKwJtoDxZaJziyMX8GzFqqbYd3pZxvV44/em8TBrRRQ+py8hIv/iZUexyEPV7uh4DeS5zvFBr2D40tWFenjKH4PEI3i3xoUm4LfBPd/9O6+6P3v1/sk2CU1TjtJFcBRGD2hr1afcsQMInSGvCqQpnK9PoD694DUqP+8wbSJ0epdZLyq90KKDcHPbObozaxTPN2teKOLfQTvjl7k/iTlzr1d2oqnnZREhSShuvuCnxODfU5O5iTNUpiTwZzoXqHWVh3GHoiwTdSx1Wq9NpGqYHYCp9fsRgu2VHVPxW9BVImJ/hQJa/Hb+CH8tgcnjd9mFRzNDCnbNDXPkgan4UVunTUXtkM90z+Xsn/meAc7c8bP6cT509fK4z1CwubqrB2GPxSP8MoY79Qf9MTWXuN5lgqpK1A9e5rLP6hz+AK8VKfp8vXVaqVKtBgful7EqT8OuOtOIt+jThR7MTiC4lfXAWe9vt620gFmfJgV96CiPfrQQep31FhLdn8h2EF9O3Z/PNikteL4UIfhM7v9PU0vHt52Ed95zeKdtgybndHuQmfqjT3qhmrBipKHNMzREpq9LQt9bBMPc8Ie6BonXFp4G2it9uvmfU+eetjGk8d54PFjTHCv5l8U/2QUf/0fg+entxYWAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1d9f02ccc337b6501bf5fe1d050131ce"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>705193ea-0ce6-4dac-bdfb-296d159ad603</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>5d9f02ccc337b6501bf5fe1d050131cf</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <ui_id>f377bebc-5a0e-4828-b0d5-18f5661a2427</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXW/aMBT9K5WfEUoIoMLbVIQ0qWunduOlq6Ib+wYsOR+zHQpD/PfdJE6IoO2o1Bc03nw/nHNOziFPOyYFm7IhCs+f+GMe+EEw8LzB9dCPxkHkD0QAiD7rsRQSpEmNPNOCzmtQRVnY7X7mAiyK0O/zQmtM7X5PfSFNrmC7cGNU4SupBPXZ9Om5x3LQdKNFzaa7o9a5kBREqGj0ocF0jNFu8/IsMl4khCuUTfHWbc5c5+rrjDq0VMLxvR7DjcVUIAGJQRnssQRSYpnpLZtaXVBBI4j7VG3biZVMbU00gY2Rf+jJQ6+ci5GYcSdCewydQHU5noGFR7qZ20K3emWSo6k1ERhDoexNt1YP3OdWZmm9YiFSzXamiiS9qxVh7QWd91EYAoF5ybNEXtOKH1fZy0MDci7TShJHUWUcVHsCa7WMClvC2TFUWGmcQJ7LdBnmOlvLapmgJP2lokM/VtkLPdPIZdoHXuLuk6rQn1N9VpUXoGVJ4htdQ8v7HjNbc6PAmAMV0jD8XZRIamKOQlipUEkQVk4ol7mWuf1Cj1qjA77vOdNHo/ccxicHQ3XuPBh/E/qT0XDkBaFJQFseemEOVpZanrj/e9v4WAjOgNiE4Ef16l+H7HJwUrvt7l7d1Q2XgtGnpeD6klLgaFx8DP5lfm/w7t9rx0mV303H+MbS3/2vwvMCQW+Pr0AvUZx6/q2xjyXgDJxNAuYSlTCvAG/sjwnhsxjWRI4i4JpXC9dsPwaflgN/7FW/C0rDf/NNeP4Lu8LfAQoJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5d9f02ccc337b6501bf5fe1d050131cf"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Ask For Approval">f8f2e9920b10030085c083eb37673abd</action_type>
+        <action_type_parent display_value="Ask For Approval">bae0a1120b10030085c083eb37673a92</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f8f2e9920b10030085c083eb37673abd</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>9d9f02ccc337b6501bf5fe1d050131cb</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <ui_id>522a1196-cd67-48e4-9bb9-61183d1cf450</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YXW/aPBT+K5WvKa9DSBp6Vw1V2rR3m/qxm1JFxj5pPZkki5OtDPHfdxw7JIOO0ZVK7dQbhI+/nvP4eTg2VwsiBTkmMAz9AD+OEp96A49GEEYRH1HGozAMhj7pkZTNAEeyPC+yb0zFBTCdpdiBjcr04Fchda7Y/HMb4bdSiQJScnx13SM5K3CVEgpyvFjr2hWGYlNQOPTE4Tg4a3D8FmA5z02HLguZ3rj2e7fMeRPMCmFgDXoE7kpIBSCehCkNPTJjqWBlVsxXEVxafExVG7iVaWkTnrE7LX/gfl5IzcAEMEXu2Fg1Y8eUDSdjVjJEUvGyKlbEZZKDtuQISFilyjfdmB3wMS8lJllPKdlUNbMzVc3SD5YRslqgczCVRhCQm0wNdJdHcn6bfT9rUJ7KtCbFdaqMM7VqsRKpm1alwbMglbxYY9lGNngGBTPcMZ7hOWEkNocl610Q9Kx/o7DRT1T2HdFpeZP2GTcZ9vEEWP8U4+M6/JkV0qT7Py6Dk812l6n8WsFbo6NwMA1HNBKHIqHTw2HkB4eMAz2E0AsgECEPPJ8se0TP9RvFtG6JwhOKv1YmTUubIyi2HJspvJB5eYKgvoHjYtlzLqJeMoDRaECnHqU+pVHAaeTD1D8Kj3wmontEmkhQYr8m2gHFholOHYzfwXMWqptxPehXG9XzDz7Yjr1bKaL0JXkJN3+MlZ7GIQ9Xu6XgD5LnW8UGncLxJauK9GkUvwOIRvHvLIp1wa+D+xu9+696//f1fhRtkxqnraQK4CiMjtAXi8scMYOIvT6vCqSpXC73oP4dIDXqP2swrWN0ehcZr+qzkGJN8GPXc/B23Cqeble81cUugvcHr3J/lnLnwTZtJaNWSqJCklDdXcFPiMU+IccTkmYpTEhvQsyo2GirDuMIRLjqqGOLxXJpI1XB3AJep9nOFmyu65Ga34KolI3+Eolr8bv4Pvy2AyeN38YVHIwtKZs0Nc+SBqflRW7UmnM3oF7pvwvZrTnB3mrO8CVVnMe+Vp7uERI3V2fjMPyheIJXxnCr/qAjttU1nmepkCYD3bGnvfyDPoMvwEt9otTl1T01qo/IMVcMYXVAWS2X15smetRaD7PfDumvyh26Rv+JDmfD9m8DN6lrwfbPBtfp7DfcVwF8YTe+5+m//VttyrderXirLctma6672BsFw4D6sZ6xouQxjXOsXYa9DfN8WnU8zAk7oGuccOHgraF12q+b9z1z6mlrzxzvgSXHmuBezb8q/tko/vonUvcSKgoWAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9d9f02ccc337b6501bf5fe1d050131cb"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>77b9cdc8-baaf-479d-9aa7-8bd2564baeeb</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>9d9f02ccc337b6501bf5fe1d050131d0</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <ui_id>48971e3d-84d4-40dc-9576-e120b6972d10</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXW/aMBT9K5WfoyghgApvUxHSpK6d2o2Xrooc+wYsOR+zHQpD/PddJ06IoGJU6gta3u6Xfc7JPcnLjghOpmQIPAgn4ZhFYRQNgmBwOwyTcZSEAx5RgJB4JKcZYKcCViiO8ZrKyiZ2u58lpwZ4HPqsUgpys99jnQtdSrpduDbMsJWQHOtk+vLqkZIqPNGAItPdUelSSJImILH1qcV0jNFsSxvzglUZ4opFm7x3kzNXufk6wwoOWThh4BHYGMg5IJCUSg0eyWiOLAu1JVOjKkwooPwxl9uuYyVy0xDN6EaLP3jzMLB9KSAz5kTowtgJ1KTTGTX0GU9mplKdXoVgoBtNOKS0kuaun2saHksjirwZMTSR7XQhqyx/aBQh3QG991FpBAGl5WmRN7TS51Xx9tSCnIu8lsRRlAWjsouoMUoklbFwdgQk1BpntCxFvoxLVaxFPYxQMn8pMfBTWbzhnVosc58yi9tHVak/x/ysTi+oEpbENzwGh/ce0Vt9J6nWByqoYfy7skgaYo5CXKtQSxDXm2CHmRKl+YJXrcEB33tu6ZPRuQ1jk8NC9c48LP4mDiej4SiIYp1RZVgcxCU1wmp5sv3fu8LHTHABxNYEP+pX/z5k54OT3H1/9uahKTgXjD7NBbfX5AJH4+pt8K/lDwZnP6+9Tar3XfcWXxv83P+qgiDiiZDSshRaV3C69mc6P+aDC9C2PpgLkFy/A781AWQI0UDc0DkygiveLFyx+yV8mhvCcVA/V+SJ/+bP8PoXCbMtNRAJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9d9f02ccc337b6501bf5fe1d050131d0"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>d99f02ccc337b6501bf5fe1d050131cd</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <ui_id>024f2c2a-b1e9-45cc-9037-e07b88292d54</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TXW/aMBT9K5WfUZQQQIW3qQhpUtdObcdLV1mOfQOWnI/ZDoUh/vuuEydQ2iEq9WGVxgvy/bDPOTnncUukIBMyABFG42jE4yiO+2HYvxxEyShOor6IGUBEeiRnGeCkBl5ogecVU5UrbLc/SsEsCBoFvNIacrvbYV9IUyq2mfsxrPClVAL7ZPL41CMl03ijBU0m26PWuZAUS0Dh6F2L6Rij3ZTuLApeZYiLyrZ47TenvnPxdYodXHJworBHYG0hF4BAUqYM9EjGcmRZ6A2ZWF1hQQMTt7nadBNLmduGaMbWRv7Glwehm0sBmXEvQnekXqCmnE6ZZfd4M7eV7vQqJAfTaCIgZZWyV4e1ZuC2tLLImxXLEtVuF6rK8ptGEdJdcPA9KoMgoHQ8HfKGVnq/LJ7vWpAzmdeSeIqq4Ex1J2atlkllHZwtAQW1xhkrS5kvaKmLlayXEUoWLBQeglQVz/imkYs8YNzhDlBVFsywPq3Lc6alI/ENr8HlXY+YjblSzJg9FdSQ/qockoaYp0BrFWoJaO0Et8y1LO0XfGoFHviu500f9k86DPaGqr1uDkxvLDr+ZxWGsUikUjVfBIH/r51/cvZ9mTgDcZuJmQQlzBsUfCYsZAjSAm0ovYzFg29ezH2zS8aHRSMahfXvf0D+3YAkw1N24+O9uw7u3IdkTaPxcDAMY2oypi2nIS2ZlU7LVyH53jXel4gzILaJeKg//duQ21Ac164Pdy9umoYPw/DDsnD5mVLgaXz6GPzN/E9/ABlRA4cUCQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=d99f02ccc337b6501bf5fe1d050131cd"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=cd9f02ccc337b6501bf5fe1d05013187^sys_idNOT IN419f02ccc337b6501bf5fe1d050131ca,4d9f02ccc337b6501bf5fe1d050131c7"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">fc9f02ccc337b6501bf5fe1d05013148</block>
+        <comment/>
+        <connected_to>705193ea-0ce6-4dac-bdfb-296d159ad603</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else">1f781bf3c32232002841b63b12d3aee6</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>419f02ccc337b6501bf5fe1d050131ca</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <ui_id>77b9cdc8-baaf-479d-9aa7-8bd2564baeeb</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/6tWyi8tKSgtKQ7JdywuzkzPU7KKjtVRyswDiUHYZYlFmYlJOalQbkpqcmZxZn5eCEjME0ldSmVeYm5mMrJQeX5RdlpOfjlCrBYAD1ouqHEAAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">f09f02ccc337b6501bf5fe1d05013145</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Patient Discharge Approval flow">cd9f02ccc337b6501bf5fe1d05013187</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>4</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>4d9f02ccc337b6501bf5fe1d050131c7</sys_id>
+        <sys_mod_count>18</sys_mod_count>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <ui_id>705193ea-0ce6-4dac-bdfb-296d159ad603</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0PPjvFH7CV5KymFQbfCWvqyFXMtyYmYLHmWnDQL+e+7shwnrBlbWR/3Zh3pXp1zdA/eE93ZprPmQV8ZI1aKLL48BUQoh+H3niioOVkQqhUTVmhV9EBANiA7t4GfTJhGwu7xhNC1kKzlQ7cGWqyxvCWL/S9bgmFBFUEVz2lM0yRPkyhKZtO4zNMyTlgKHFJsKKHkEo8ujzTe3fZI8Ft+dtc43NhWqNWwvh263B9B3TLHKo4Cwp8tV4wjnwqk4QGpQTGwut2NSMuB3Sl5AtZCWS+4hmcjfuCFSZa5gxVHiXRwY1wWg1Merq7BAlLpqO3a0TgtKDfeHMYr6KRdnmP+wF3jpPoSC6U8VmvZ1eqTd4SMDc4epjNIgjdOqaM+6Kju13r7+cjyRqjelWFTagpyXIFF78rOOj57wiWvsVFRQ9Ogo0XT6o3oi5FLHa4kLsJK6i1e6qYrBOqIh2gshDeIX/fwI7TCqfiIbbDY0yzBCFr0k4jt0CZODgExO7OUYMxJJLpbfO8cRS95EFd4f1wJbUVjr/DmDR90HIKXg3020/t9liQQx/N8Qln+fjKd8elkXpbzSR7Hs5TFtJpmUYhsUS/Iwliw/HD42kVRyjyKg/QiGG/V9nXpmkNWZXGUXU7XNL+Urgu5emWkkj9Eyr3nXyYqiqL/kfrnSAlT+CAM2vrL3zBRTy4+/s7RayoMUntw2IfjH8Vt7HC4BD2Htrr95kSdsMNPREGEYZsGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_cd9f02ccc337b6501bf5fe1d05013187</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>419f02ccc337b6501bf5fe1d050131b0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 13:23:54</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_cd9f02ccc337b6501bf5fe1d05013187</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>459f02ccc337b6501bf5fe1d0501319a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 13:23:54</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_cd9f02ccc337b6501bf5fe1d05013187</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:54</sys_created_on>
+        <sys_id>859f02ccc337b6501bf5fe1d050131a5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-18 13:23:54</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_cd9f02ccc337b6501bf5fe1d05013187"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>66770a8cc3f3b6501bf5fe1d050131f7</sys_id>
+        <latest_snapshot>cd9f02ccc337b6501bf5fe1d05013187</latest_snapshot>
+        <compiler_build>glide-zurich-07-01-2025__patch6-01-16-2026_02-02-2026_1554.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=66770a8cc3f3b6501bf5fe1d050131f7^sys_idNOT IN519f02ccc337b6501bf5fe1d050131fb"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerUniqueChange</binding_strategy>
+        <plan>{"type":"PlanProxy","persistor":{"@class":".ChunkingPlanPersistor","table":"sys_flow_trigger_plan","id":"519f02ccc337b6501bf5fe1d050131fb","name":"plan","plan_signature":null}}</plan>
+        <plan_id>66770a8cc3f3b6501bf5fe1d050131f7</plan_id>
+        <snapshot>1eb8ac3cc33bfa501bf5fe1d050131f3</snapshot>
+        <sys_created_by>godwin</sys_created_by>
+        <sys_created_on>2026-03-18 13:23:55</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>519f02ccc337b6501bf5fe1d050131fb</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>godwin</sys_updated_by>
+        <sys_updated_on>2026-03-20 13:49:08</sys_updated_on>
+        <trigger display_value="">5a88e43cc33bfa501bf5fe1d050131ee</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=66770a8cc3f3b6501bf5fe1d050131f7"/>
+</record_update>

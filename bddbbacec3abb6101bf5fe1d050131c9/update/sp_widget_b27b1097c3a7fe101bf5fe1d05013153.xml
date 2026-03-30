@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function(spModal, spUtil) {
+    var c = this;
+
+    
+    var wardMap = {
+        'ICU': 'ICU',
+        '100': 'Emergency',
+        '200': 'Cardiology',
+        '300': 'Neurology',
+        '400': 'Orthopedics',
+        '500': 'General Med',
+        '600': 'Maternity'
+    };
+
+    c.getWardLabel = function(wardValue) {
+        if (!wardValue) return 'Unassigned';
+        return wardMap[wardValue.toString()] || wardValue;
+    };
+
+    c.search = { bedId: '', statusValue: '', ward: '', bedTypeValue: '' };
+    c.currentPage = 1;
+    c.pageSize = 15; 
+    c.filteredBeds = [];
+    c.totalPages = 1;
+
+    c.setFilter = function(filterType, value) {
+        c.search[filterType] = value;
+        c.updateFilters();
+    };
+
+    c.getMin = function(a, b) { return Math.min(a, b); };
+
+    c.updateFilters = function() {
+        if (!c.data.beds) return;
+
+        c.filteredBeds = c.data.beds.filter(function(bed) {
+            var searchStr = c.search.bedId.toLowerCase();
+            var bedIdMatch = bed.bedId ? bed.bedId.toLowerCase().includes(searchStr) : false;
+            var nameMatch = bed.patientName ? bed.patientName.toLowerCase().includes(searchStr) : false;
+            var matchSearch = !searchStr || bedIdMatch || nameMatch;
+
+            var matchStatus = !c.search.statusValue || bed.statusValue === c.search.statusValue;
+            
+            
+            var matchWard = !c.search.ward || (bed.ward && bed.ward.toString().toLowerCase() === c.search.ward.toLowerCase());
+            var matchType = !c.search.bedTypeValue || (bed.bedTypeValue && bed.bedTypeValue.toString() === c.search.bedTypeValue);
+            
+            return matchSearch && matchStatus && matchWard && matchType;
+        });
+
+        c.totalPages = Math.ceil(c.filteredBeds.length / c.pageSize) || 1;
+        if (c.currentPage > c.totalPages) c.currentPage = c.totalPages > 0 ? c.totalPages : 1;
+    };
+
+    c.getPageArray = function() {
+        var pages = [];
+        for (var i = 1; i <= c.totalPages; i++) pages.push(i);
+        return pages;
+    };
+    c.goToPage = function(pageNum) { c.currentPage = pageNum; };
+    c.prevPage = function() { if (c.currentPage > 1) c.currentPage--; };
+    c.nextPage = function() { if (c.currentPage < c.totalPages) c.currentPage++; };
+
+    c.clearFilters = function() {
+        c.search = { bedId: '', statusValue: '', ward: '', bedTypeValue: '' };
+        c.updateFilters();
+    };
+
+    c.updateFilters();
+
+    c.confirmDischarge = function(bed) {
+        bed.showMenu = false; 
+        spModal.confirm("Are you sure you want to discharge " + bed.patientName + "? This will make the bed available.").then(function(confirmed) {
+            if (confirmed) {
+                c.data.action = 'dischargePatient';
+                c.data.targetPatient = bed.patientSysId;
+                
+                c.server.update().then(function() {
+                    c.data.action = null; 
+                    spUtil.addInfoMessage(bed.patientName + " has been discharged.");
+                    c.updateFilters(); 
+                });
+            }
+        });
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.sc-bed-dashboard { 
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  color: #1e293b;
+  padding-bottom: 20px; 
+ 
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 80px);
+}
+
+
+.sc-bed-controls-header {
+  background: #ffffff;
+  padding: 20px 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.sc-bed-search-row { 
+  display: flex; 
+  gap: 16px; 
+  align-items: center;
+  flex-wrap: wrap; 
+}
+
+.sc-bed-search-bar { flex: 1; min-width: 280px; position: relative; display: flex; align-items: center; }
+.sc-bed-search-icon { position: absolute; left: 16px; color: #94a3b8; }
+
+.sc-bed-search-bar input {
+  width: 100%; height: 44px; padding: 0 16px 0 44px;
+  border: 1px solid #cbd5e1; border-radius: 12px;
+  font-size: 14px; color: #1e293b; transition: all 0.2s; font-family: inherit; box-sizing: border-box;
+}
+
+
+.sc-bed-select {
+  height: 44px; padding: 0 36px 0 16px; border: 1px solid #cbd5e1;
+  border-radius: 12px; font-size: 13px; font-weight: 500;
+  color: #1e293b; background-color: #f8fafc; transition: all 0.2s;
+  font-family: inherit; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; min-width: 160px;
+}
+
+.sc-bed-select:hover { background-color: #ffffff; border-color: #94a3b8; }
+.sc-bed-search-bar input:focus, .sc-bed-select:focus { border-color: #1961ED; background-color: #ffffff; outline: none; box-shadow: 0 0 0 3px rgba(25, 97, 237, 0.1); }
+
+.sc-bed-btn-clear {
+  background: #ffffff; border: 1px solid #cbd5e1; color: #475569;
+  padding: 0 20px; height: 44px; font-weight: 600; cursor: pointer; border-radius: 12px; font-size: 13px; transition: 0.2s; white-space: nowrap;
+}
+
+.sc-bed-btn-clear:hover { background: #f8fafc; border-color: #94a3b8; color: #1e293b; }
+
+
+.sc-bed-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 16px; 
+  align-content: flex-start; 
+}
+
+.sc-bed-card {
+  background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03); display: flex; flex-direction: column;
+  overflow: hidden; transition: transform 0.2s; min-height: 150px; 
+}
+
+.sc-bed-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+
+
+.sc-bed-card-header {
+  padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; color: #ffffff; background: #94a3b8; 
+}
+
+
+.ward-default .sc-bed-card-header, .ward- .sc-bed-card-header { background: #94a3b8; } 
+
+
+.ward-icu .sc-bed-card-header { background: #e86464; } 
+.ward-100 .sc-bed-card-header, .ward-emergency .sc-bed-card-header { background: #a87df5; } 
+.ward-200 .sc-bed-card-header, .ward-cardiology .sc-bed-card-header { background: #f28b82; } 
+.ward-300 .sc-bed-card-header, .ward-neurology .sc-bed-card-header { background: #4db6ac; } 
+.ward-400 .sc-bed-card-header, .ward-orthopedics .sc-bed-card-header { background: #d99a5a; } 
+.ward-500 .sc-bed-card-header, .ward-general .sc-bed-card-header, .ward-general\ med .sc-bed-card-header { background: #4f8cf5; } 
+.ward-600 .sc-bed-card-header, .ward-maternity .sc-bed-card-header { background: #f08cb6; } 
+
+.sc-bed-header-left { display: flex; align-items: center; }
+.sc-bed-id-text { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; } 
+.sc-bed-header-right { display: flex; align-items: center; gap: 8px; }
+.sc-bed-header-icon { font-size: 16px; opacity: 0.8; }
+
+
+.sc-bed-menu-wrapper { position: relative; }
+.sc-bed-kebab {
+  cursor: pointer; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: #ffffff; font-size: 18px; transition: 0.2s; opacity: 0.9;
+}
+.sc-bed-kebab:hover { background: rgba(255, 255, 255, 0.2); opacity: 1; }
+
+.sc-bed-context-menu {
+  position: absolute; top: 28px; right: 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 100; min-width: 160px; padding: 6px;
+}
+.sc-bed-context-item {
+  width: 100%; padding: 8px 12px; background: none; border: none; text-align: left; cursor: pointer; font-size: 13px; font-weight: 600;
+  border-radius: 6px; color: #1e293b;
+}
+.sc-bed-text-danger { color: #dc2626; }
+.sc-bed-context-item:hover { background: #f1f5f9; }
+
+.sc-bed-card-body { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; }
+.sc-bed-status-area { margin-bottom: 12px; }
+.sc-bed-status-badge { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-occupied { background: #eff6ff; color: #1d4ed8; } 
+.badge-ready { background: #dcfce7; color: #15803d; }
+
+.sc-bed-patient-info { flex-grow: 1; display: flex; flex-direction: column; min-height: 60px; }
+.sc-bed-patient-name { margin: 0 0 2px 0; font-size: 15px; color: #1e293b; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-bed-dept-text { margin: 0 0 8px 0; font-size: 12px; color: #64748b; font-weight: 500;}
+
+.sc-bed-severity-text { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-top: auto; }
+.severity-text-critical { color: #dc2626; } 
+.severity-text-high { color: #ea580c; }  
+.severity-text-moderate { color: #2563eb; }
+.severity-text-low { color: #16a34a; }
+
+.sc-bed-empty-state-box { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 60px; }
+.sc-bed-empty-icon { font-size: 42px; color: #cbd5e1; } 
+
+.sc-bed-no-results { padding: 40px; text-align: center; color: #64748b; font-weight: 500; }
+
+.sc-bed-pagination-wrapper {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; 
+  margin-top: auto; 
+  padding-top: 30px;
+}
+
+.sc-bed-pagination-info { font-size: 13px; color: #64748b; font-weight: 500; }
+
+.sc-bed-pagination-controls { 
+  display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; 
+  background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.sc-bed-page-numbers { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4px; margin: 0 8px; }
+
+.sc-bed-btn-page, .sc-bed-btn-page-num {
+  background: transparent; border: none; color: #475569; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; font-family: inherit; display: flex; align-items: center; justify-content: center; min-width: 32px; height: 32px;
+}
+
+.sc-bed-btn-page:hover:not([disabled]), .sc-bed-btn-page-num:hover { background: #f1f5f9; color: #1e293b; }
+.sc-bed-btn-page[disabled] { opacity: 0.3; cursor: not-allowed; }
+.sc-bed-btn-page-num.active { background: #1961ED; color: #ffffff; border-color: #1961ED;}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>sc_bed_tile</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>SmartCare Bed Tile</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var userId = gs.getUserID();
+    
+
+    var isAdmin = gs.hasRole('admin') || gs.hasRole('x_1954503_smartc_0.admin');
+    var isDoctor = gs.hasRole('x_1954503_smartc_0.doctor');
+    var isNurse = gs.hasRole('x_1954503_smartc_0.nurse');
+
+    /* action logic discharge patient */
+    if (input && input.action == 'dischargePatient') {
+        var pGR = new GlideRecord('x_1954503_smartc_0_patient');
+        if (pGR.get(input.targetPatient)) {
+            pGR.setValue('state', 'discharge_requested');
+            pGR.update();
+        }
+    }
+
+    /* core data fetch logic */
+    data.beds = [];
+    var bedGR = new GlideRecord('x_1954503_smartc_0_hospital_bed');
+    bedGR.orderBy('bed_id');
+    bedGR.query();
+
+    while (bedGR.next()) {
+        var patientSysId = bedGR.getValue('assigned_patient');
+        var patientGR = null;
+        var isMyPatient = false;
+
+        // 2. If the bed is occupied, fetch the patient record to check assignments
+        if (patientSysId) {
+            patientGR = new GlideRecord('x_1954503_smartc_0_patient');
+            if (patientGR.get(patientSysId)) {
+                
+                if (isDoctor && patientGR.getValue('assigned_doctor') == userId) {
+                    isMyPatient = true;
+                } else if (isNurse && (patientGR.getValue('assigned_nurse') == userId || patientGR.getValue('u_assigned_nurse') == userId)) {
+                    isMyPatient = true; 
+                }
+            }
+        }
+
+       if (!isAdmin) {
+            if (!isMyPatient) {
+                continue; 
+            }
+        }
+
+        
+        var bedObj = {};
+        bedObj.bedId = bedGR.getValue('bed_id') || "N/A";
+        bedObj.ward = (bedGR.getValue('ward') || '').toLowerCase();
+        
+        bedObj.bedTypeValue = bedGR.getValue('bed_type') || ''; 
+        bedObj.bedTypeLabel = bedGR.getDisplayValue('bed_type') || '';
+        
+        if (patientSysId && patientGR) {
+            bedObj.statusValue = 'occupied'; 
+            bedObj.patientSysId = patientSysId; 
+            bedObj.patientName = patientGR.getValue('full_name');
+            bedObj.dept = patientGR.getDisplayValue('medical_department');
+            bedObj.severity = (patientGR.getValue('severity') || 'low').toLowerCase();
+        } else {
+            bedObj.statusValue = 'available';
+        }
+        
+        data.beds.push(bedObj);
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>yeabsira</sys_created_by>
+        <sys_created_on>2026-03-15 21:01:29</sys_created_on>
+        <sys_id>b27b1097c3a7fe101bf5fe1d05013153</sys_id>
+        <sys_mod_count>47</sys_mod_count>
+        <sys_name>SmartCare Bed Tile</sys_name>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name>sp_widget_b27b1097c3a7fe101bf5fe1d05013153</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-03-26 16:50:37</sys_updated_on>
+        <template><![CDATA[<div class="sc-bed-dashboard">
+  
+  <div class="sc-bed-controls-header">
+    <div class="sc-bed-search-row">
+      
+      <div class="sc-bed-search-bar">
+        <i class="fa fa-search sc-bed-search-icon"></i>
+        <input type="text" ng-model="c.search.bedId" ng-change="c.updateFilters()" placeholder="Search Bed ID or Patient Name...">
+      </div>
+
+      <select ng-model="c.search.ward" ng-change="c.updateFilters()" class="sc-bed-select">
+        <option value="">All Departments</option>
+        <option value="ICU">ICU</option>
+        <option value="100">Emergency</option>
+        <option value="200">Cardiology</option>
+        <option value="300">Neurology</option>
+        <option value="400">Orthopedics</option>
+        <option value="500">General Med</option>
+        <option value="600">Maternity</option>
+      </select>
+
+      <select ng-model="c.search.statusValue" ng-change="c.updateFilters()" class="sc-bed-select">
+        <option value="">All Statuses</option>
+        <option value="available">Available</option>
+        <option value="occupied">Occupied</option>
+      </select>
+
+      <select ng-model="c.search.bedTypeValue" ng-change="c.updateFilters()" class="sc-bed-select">
+        <option value="">All Bed Types</option>
+        <option value="100">General</option>
+        <option value="200">ICU</option>
+        <option value="300">Isolation</option>
+        <option value="400">Pediatrics</option>
+      </select>
+
+      <button class="sc-bed-btn-clear" ng-click="c.clearFilters()">
+        <i class="fa fa-sliders"></i> Clear
+      </button>
+      
+    </div>
+  </div>
+
+  <div class="sc-bed-grid">
+    <div ng-repeat="bed in c.filteredBeds | limitTo: c.pageSize : (c.currentPage - 1) * c.pageSize" 
+         class="sc-bed-card ward-{{(bed.ward | lowercase) || 'default'}}">
+      
+      <div class="sc-bed-card-header">
+        <div class="sc-bed-header-left">
+          <span class="sc-bed-id-text">{{bed.bedId}} {{c.getWardLabel(bed.ward) | uppercase}}</span>
+        </div>
+        
+        <div class="sc-bed-header-right">
+          <i class="fa fa-bed sc-bed-header-icon" ng-if="bed.statusValue != 'occupied'"></i>
+          
+          <div class="sc-bed-menu-wrapper" ng-if="bed.statusValue == 'occupied'">
+            <div class="sc-bed-kebab" ng-click="bed.showMenu = !bed.showMenu">&#8942;</div>
+            <div class="sc-bed-context-menu" ng-show="bed.showMenu">
+              <button class="sc-bed-context-item sc-bed-text-danger" ng-click="c.confirmDischarge(bed)">
+                <i class="fa fa-sign-out" style="margin-right: 8px;"></i> Discharge
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-bed-card-body">
+        <div class="sc-bed-status-area">
+          <span class="sc-bed-status-badge" ng-class="{'badge-occupied': bed.statusValue == 'occupied', 'badge-ready': bed.statusValue == 'available'}">
+            {{bed.statusValue == 'occupied' ? 'OCCUPIED' : 'READY FOR ADMISSION'}}
+          </span>
+        </div>
+
+        <div class="sc-bed-patient-info" ng-if="bed.statusValue == 'occupied'">
+          <h3 class="sc-bed-patient-name">{{bed.patientName}}</h3>
+          <p class="sc-bed-dept-text">{{bed.dept}}</p>
+          <span class="sc-bed-severity-text severity-text-{{bed.severity | lowercase}}">{{bed.severity}}</span>
+        </div>
+        
+        <div class="sc-bed-patient-info sc-bed-empty-state-box" ng-if="bed.statusValue != 'occupied'">
+          <i class="fa fa-bed sc-bed-empty-icon"></i>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="sc-bed-no-results" ng-if="c.filteredBeds.length == 0">
+    <p>No beds match your current filters.</p>
+  </div>
+
+  <div class="sc-bed-pagination-wrapper" ng-if="c.filteredBeds.length > 0">
+    <div class="sc-bed-pagination-info">Showing {{(c.currentPage - 1) * c.pageSize + 1}}-{{c.getMin(c.currentPage * c.pageSize, c.filteredBeds.length)}} of {{c.filteredBeds.length}} beds</div>
+    
+    <div class="sc-bed-pagination-controls">
+      <button class="sc-bed-btn-page" ng-disabled="c.currentPage == 1" ng-click="c.prevPage()">&larr;</button>
+      
+      <div class="sc-bed-page-numbers">
+        <button class="sc-bed-btn-page-num" 
+                ng-repeat="page in c.getPageArray() track by $index" 
+                ng-class="{'active': page == c.currentPage}" 
+                ng-click="c.goToPage(page)">
+          {{page}}
+        </button>
+      </div>
+
+      <button class="sc-bed-btn-page" ng-disabled="c.currentPage == c.totalPages" ng-click="c.nextPage()">&rarr;</button>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

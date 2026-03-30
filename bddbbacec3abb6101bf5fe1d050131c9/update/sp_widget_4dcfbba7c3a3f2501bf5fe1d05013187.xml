@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  
+  c.patient = {};
+
+  c.submitForm = function() {
+    c.data.action = 'createPatient';
+    c.data.newPatient = c.patient;
+    
+    c.server.update().then(function() {
+      c.data.action = null; 
+    });
+  };
+
+  c.clearForm = function() {
+    c.patient = {};
+    c.data.successMessage = null;
+    c.data.newP = null;
+  };
+
+  // print functions
+  c.printID = function() {
+    // grab html and print
+    var printContents = document.getElementById('printable-id').innerHTML;
+    
+    // temp wind
+    var printWindow = window.open('', '_blank', 'width=800,height=600');
+    
+    printWindow.document.write('<html><head><title>Print Patient ID</title>');
+    printWindow.document.write('<style>');
+    printWindow.document.write('body { margin: 0; padding: 40px; display: flex; justify-content: center; font-family: sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }');
+    printWindow.document.write('.id-card-wrapper { position: relative; width: 600px; height: 380px; border-radius: 15px; overflow: hidden; }');
+    printWindow.document.write('.id-bg-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }');
+    
+    printWindow.document.write('.id-barcode { position: absolute; bottom: 35px; left: 20px; width: 180px; height: 45px; z-index: 2; mix-blend-mode: multiply; }');
+    
+    printWindow.document.write('.id-text { position: absolute; z-index: 2; color: #1e293b; font-weight: bold; }');
+    
+    printWindow.document.write('.id-number { top: 120px; left: 250px; font-size: 18px; }');
+    printWindow.document.write('.id-fullname { top: 175px; left: 250px; font-size: 18px; }');
+    printWindow.document.write('.id-age { top: 232px; left: 250px; font-size: 18px; }');
+    printWindow.document.write('.id-gender { top: 232px; left: 350px; font-size: 18px; }');
+    printWindow.document.write('.id-date { top: 290px; left: 250px; font-size: 18px; }');
+    
+    printWindow.document.write('.id-footer { bottom: 16px; left: 15px; font-size: 10.5px; width: 570px; text-align: center; }');
+    
+    printWindow.document.write('</style></head><body>');
+   
+    printWindow.document.write(printContents);
+    printWindow.document.write('</body></html>');
+    printWindow.document.close();
+    
+    // wait for the bg image to sho first
+    setTimeout(function() {
+      printWindow.focus();
+      printWindow.print();
+    }, 800);
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ── FORM CONTAINER ── */&#13;
+.form-container {&#13;
+  background: #ffffff;&#13;
+  border-radius: 16px;&#13;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);&#13;
+  max-width: 800px;&#13;
+  margin: 30px auto;&#13;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;&#13;
+  overflow: hidden;&#13;
+  border: 1px solid #f1f5f9;&#13;
+}&#13;
+&#13;
+.form-header { padding: 32px 40px 20px 40px; background: #ffffff; }&#13;
+.form-header h3 { margin: 0; color: #1e293b; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }&#13;
+.form-header p { margin: 6px 0 0 0; color: #64748b; font-size: 13px; }&#13;
+&#13;
+form { padding: 10px 40px 30px 40px; }&#13;
+.form-row { display: flex; gap: 20px; margin-bottom: 20px; }&#13;
+.form-group { flex: 1; display: flex; flex-direction: column; }&#13;
+&#13;
+label {&#13;
+  font-size: 13px; font-weight: 600; color: #475569;&#13;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 4px;&#13;
+}&#13;
+.required { color: #ef4444; }&#13;
+&#13;
+/* ── MODERN INPUTS ── */&#13;
+.form-control {&#13;
+  height: 44px; &#13;
+  padding: 0 14px; &#13;
+  line-height: 44px; &#13;
+  border: 1px solid #cbd5e1;&#13;
+  border-radius: 10px;&#13;
+  font-size: 14px;&#13;
+  color: #1e293b;&#13;
+  background-color: #ffffff;&#13;
+  transition: all 0.2s ease;&#13;
+  box-sizing: border-box; &#13;
+  font-family: inherit;&#13;
+}&#13;
+&#13;
+.form-control::placeholder { color: #94a3b8; }&#13;
+&#13;
+.form-control:focus {&#13;
+  border-color: #1961ED;&#13;
+  background-color: #ffffff;&#13;
+  outline: none;&#13;
+  box-shadow: 0 0 0 3px rgba(25, 97, 237, 0.15);&#13;
+}&#13;
+&#13;
+/* ── FOOTER &amp; BUTTONS ── */&#13;
+.form-footer {&#13;
+  padding: 20px 40px;&#13;
+  background-color: #f8fafc;&#13;
+  display: flex;&#13;
+  justify-content: flex-end;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+  border-top: 1px solid #f1f5f9;&#13;
+}&#13;
+&#13;
+.btn-clear {&#13;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #475569;&#13;
+  padding: 0 20px; height: 44px; font-weight: 600; cursor: pointer; border-radius: 10px; font-size: 14px; transition: 0.2s;&#13;
+}&#13;
+&#13;
+.btn-clear:hover { background: #f1f5f9; border-color: #94a3b8; color: #1e293b;}&#13;
+&#13;
+.btn-submit {&#13;
+  background: #1961ED;&#13;
+  border: none; color: #ffffff;&#13;
+  padding: 0 24px; &#13;
+  height: 44px; &#13;
+  border-radius: 10px;&#13;
+  font-weight: 600; font-size: 14px;&#13;
+  cursor: pointer;&#13;
+  box-shadow: 0 4px 12px rgba(25, 97, 237, 0.2);&#13;
+  transition: all 0.2s;&#13;
+}&#13;
+&#13;
+.btn-submit:hover { background: #1554d1; transform: translateY(-1px); box-shadow: 0 6px 15px rgba(25, 97, 237, 0.3); }&#13;
+&#13;
+/* ── SUCCESS ALERT ── */&#13;
+.success-wrapper { padding: 20px 40px 30px 40px; }&#13;
+&#13;
+.success-alert {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+  background-color: #ecfdf5;&#13;
+  border: 1px solid #a7f3d0;&#13;
+  color: #065f46;&#13;
+  padding: 16px 20px;&#13;
+  border-radius: 12px;&#13;
+  font-weight: 600;&#13;
+  font-size: 14px;&#13;
+}&#13;
+&#13;
+.success-alert i { font-size: 20px; color: #10b981; }&#13;
+&#13;
+/* ── ID CARD SCALING FIX ── */&#13;
+.id-card-preview {&#13;
+  display: flex;&#13;
+  justify-content: center;&#13;
+  margin-top: 30px;&#13;
+  /* Crucial: limits the height so the scaled card doesn't leave massive whitespace below it */&#13;
+  height: 290px; &#13;
+}&#13;
+&#13;
+.id-card-wrapper {&#13;
+  position: relative;&#13;
+  width: 600px;&#13;
+  height: 380px;&#13;
+  overflow: hidden;&#13;
+  border-radius: 15px;&#13;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);&#13;
+  font-family: 'Inter', system-ui, sans-serif;&#13;
+}&#13;
+&#13;
+/* This shrinks the visual presentation without changing your absolute positioning values */&#13;
+.id-card-scale {&#13;
+  transform: scale(0.75);&#13;
+  transform-origin: top center;&#13;
+}&#13;
+&#13;
+.id-bg-img {&#13;
+  position: absolute;&#13;
+  top: 0; left: 0;&#13;
+  width: 100%; height: 100%;&#13;
+  z-index: 1;&#13;
+}&#13;
+&#13;
+.id-barcode {&#13;
+  position: absolute;&#13;
+  bottom: 80px;&#13;
+  left: 35px;&#13;
+  width: 180px;&#13;
+  height: 45px;&#13;
+  z-index: 2;&#13;
+  mix-blend-mode: multiply;&#13;
+  transform: scale(0.8);&#13;
+  transform-origin: left bottom; &#13;
+}&#13;
+&#13;
+.id-text {&#13;
+  position: absolute;&#13;
+  z-index: 2;&#13;
+  color: #1e293b;&#13;
+  font-weight: bold; &#13;
+}&#13;
+&#13;
+.id-number   { top: 120px; left: 250px; font-size: 18px; } &#13;
+.id-fullname { top: 175px; left: 250px; font-size: 18px; } &#13;
+.id-age      { top: 228px; left: 250px; font-size: 18px; } &#13;
+.id-gender   { top: 228px; left: 350px; font-size: 18px; } &#13;
+.id-date     { top: 290px; left: 250px; font-size: 18px; } &#13;
+&#13;
+.id-footer {&#13;
+  bottom: 18px;&#13;
+  left: 15px;&#13;
+  font-size: 13px; &#13;
+  font-weight: 500;&#13;
+  width: 570px;&#13;
+  text-align: center;&#13;
+  color: #1e293b;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>sads</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>sads</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  if (input && input.action == 'createPatient') {
+    var pGR = new GlideRecord('x_1954503_smartc_0_patient');
+    pGR.initialize();
+    
+    pGR.setValue('full_name', input.newPatient.full_name);
+    pGR.setValue('age', input.newPatient.age);
+    pGR.setValue('gender', input.newPatient.gender); 
+    pGR.setValue('medical_department', input.newPatient.department); 
+   // pGR.setValue('symptoms', input.newPatient.symptoms);
+    
+    var newSysId = pGR.insert();
+    
+    if (newSysId) {
+      // fetch the newly created record to get auto-generated fields
+      var fetchNew = new GlideRecord('x_1954503_smartc_0_patient');
+      fetchNew.get(newSysId);
+      
+      // 2. format the date as the 
+      var gd = new GlideDate();
+      gd.setValue(fetchNew.getValue('sys_created_on'));
+      var formattedDate = gd.getByFormat("dd MMM yyyy");
+
+      // data for the id
+      data.newP = {
+        number: fetchNew.getValue('number'),
+        full_name: fetchNew.getValue('full_name'),
+        age: fetchNew.getValue('age'),
+        gender: fetchNew.getValue('gender'),
+        registered_date: formattedDate,
+        department: fetchNew.getDisplayValue('medical_department') || 'Pending',
+        doctor: fetchNew.getDisplayValue('assigned_doctor') || 'Pending',
+        nurse: fetchNew.getDisplayValue('u_assigned_nurse') || 'Pending'
+      };
+
+      data.successMessage = "Patient " + input.newPatient.full_name + " successfully Registered.";
+    }
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>yeabsira</sys_created_by>
+        <sys_created_on>2026-03-17 08:17:31</sys_created_on>
+        <sys_id>4dcfbba7c3a3f2501bf5fe1d05013187</sys_id>
+        <sys_mod_count>28</sys_mod_count>
+        <sys_name>sads</sys_name>
+        <sys_package display_value="SmartCare Health Managment System" source="x_1954503_smartc_0">bddbbacec3abb6101bf5fe1d050131c9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="SmartCare Health Managment System">bddbbacec3abb6101bf5fe1d050131c9</sys_scope>
+        <sys_update_name>sp_widget_4dcfbba7c3a3f2501bf5fe1d05013187</sys_update_name>
+        <sys_updated_by>yeabsira</sys_updated_by>
+        <sys_updated_on>2026-03-19 08:05:29</sys_updated_on>
+        <template><![CDATA[<div class="form-container">
+  <div class="form-header">
+    <h3>New Patient Registration</h3>
+    <p>Enter patient details for immediate triage and bed assignment.</p>
+  </div>
+
+  <div class="success-wrapper" ng-if="c.data.successMessage">
+    <div class="success-alert">
+      <i class="fa fa-check-circle"></i>
+      <span>{{c.data.successMessage}}</span>
+    </div>
+    
+    <div id="printable-id" class="id-card-preview">
+      <div class="id-card-wrapper id-card-scale"> <img src="smartcare_id_bg.jpg" class="id-bg-img" alt="ID Background">
+        
+        <img ng-src="https://bwipjs-api.metafloor.com/?bcid=code128&text={{c.data.newP.number}}&scale=2&includetext=false" class="id-barcode" alt="Barcode">
+
+        <div class="id-text id-number">{{c.data.newP.number}}</div>
+        <div class="id-text id-fullname">{{c.data.newP.full_name}}</div>
+        <div class="id-text id-age">{{c.data.newP.age}}</div>
+        <div class="id-text id-gender">{{c.data.newP.gender}}</div>
+        <div class="id-text id-date">{{c.data.newP.registered_date}}</div>
+        
+        <div class="id-text id-footer">
+          Assigned Doctor: {{c.data.newP.doctor}} | Assigned Nurse: {{c.data.newP.nurse}} <br> Medical Department: {{c.data.newP.department}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form ng-submit="c.submitForm()" ng-if="!c.data.successMessage">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name <span class="required">*</span></label>
+        <input type="text" ng-model="c.patient.full_name" required class="form-control" placeholder="e.g. John Doe">
+      </div>
+      <div class="form-group">
+        <label>Age <span class="required">*</span></label>
+        <input type="number" ng-model="c.patient.age" required class="form-control" placeholder="e.g. 34">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Gender <span class="required">*</span></label>
+        <select ng-model="c.patient.gender" required class="form-control">
+          <option value="" disabled selected>Select Gender...</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Medical Department <span class="required">*</span></label>
+        <select ng-model="c.patient.department" required class="form-control">
+          <option value="" disabled selected>Select Department...</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="General Medicine">General Medicine</option>
+          <option value="Pediatrics">Pediatrics</option>
+          <option value="Emergency">Emergency</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <button type="button" class="btn-clear" ng-click="c.clearForm()">Clear</button>
+      <button type="submit" class="btn-submit">Register Patient</button>
+    </div>
+  </form>
+  
+  <div class="form-footer" ng-if="c.data.successMessage">
+     <button type="button" class="btn-clear" ng-click="c.clearForm()">Register Another</button>
+     <button type="button" class="btn-submit" ng-click="c.printID()"><i class="fa fa-print" style="margin-right: 8px;"></i> Print ID Card</button>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>
